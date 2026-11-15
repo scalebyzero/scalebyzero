@@ -1,6 +1,6 @@
 @AGENTS.md
 
-# WorkSaaS marketing site
+# scalebyzero marketing site
 
 Marketing site for an IT services studio: web apps, mobile apps, AI solutions, plus a showcase of in-house products. Goal: turn visitors into booked calls and contact-form leads.
 

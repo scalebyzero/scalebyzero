@@ -5,9 +5,11 @@ import { env } from "@/config/env";
  * Change the name, contact details and feature defaults here.
  */
 export const siteConfig = {
-  name: "WorkSaaS",
-  legalName: "WorkSaaS Technologies",
+  name: "scalebyzero",
+  legalName: "scalebyzero",
   tagline: "Software studio for web, mobile & AI",
+  /** Brand promise. Shown in the footer and social card; the hero and why-us use `zeroPromises`. */
+  motto: "Zero middlemen. Zero surprise invoices. Zero wasted sprints.",
   description:
     "We design, build and grow web apps, mobile apps and AI solutions. One senior team, from first sketch to production.",
   url: env.siteUrl,

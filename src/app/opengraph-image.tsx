@@ -38,12 +38,13 @@ export default function OpengraphImage() {
           <div style={{ display: "flex", color: "#0a2bff" }}>that ships and scales.</div>
         </div>
 
-        <div style={{ display: "flex", gap: 28, fontSize: 26, color: "#78716c" }}>
-          <div style={{ display: "flex" }}>Web apps</div>
-          <div style={{ display: "flex" }}>·</div>
-          <div style={{ display: "flex" }}>Mobile apps</div>
-          <div style={{ display: "flex" }}>·</div>
-          <div style={{ display: "flex" }}>AI solutions</div>
+        <div style={{ display: "flex", gap: 36, fontSize: 28, color: "#44403c" }}>
+          {["middlemen", "surprise invoices", "wasted sprints"].map((label) => (
+            <div key={label} style={{ display: "flex", gap: 10 }}>
+              <span style={{ color: "#0a2bff", fontWeight: 700 }}>0</span>
+              <span>{label}</span>
+            </div>
+          ))}
         </div>
       </div>
     ),

@@ -1,4 +1,4 @@
-import type { Principle, ProcessStep, Stat, TerminalLine } from "@/types/content";
+import type { ProcessStep, Stat, TerminalLine, ZeroPromise } from "@/types/content";
 
 export const hero = {
   eyebrow: "Software studio · Web · Mobile · AI",
@@ -9,13 +9,19 @@ export const hero = {
     "One senior team that designs, builds and grows your software, from the first sketch to production and beyond.",
   primaryCta: "Book a 30-min call",
   secondaryCta: { label: "See our products", href: "/products" },
-  microcopy: ["Proposal in 24h", "Fixed fee", "No decks"],
 };
+
+/** The brand promise: "scalebyzero. Zero middlemen. Zero surprise invoices. Zero wasted sprints." */
+export const zeroPromises: ZeroPromise[] = [
+  { label: "middlemen", body: "You talk to the engineers and designers doing the work.", from: 4 },
+  { label: "surprise invoices", body: "Fixed fees. If scope changes, we re-quote together first.", from: 3 },
+  { label: "wasted sprints", body: "Every two-week sprint ships something real.", from: 6 },
+];
 
 export const heroTerminal: { title: string; lines: TerminalLine[] } = {
   title: "~/your-next-product",
   lines: [
-    { prompt: "$", text: "worksaas new --client you" },
+    { prompt: "$", text: "scalebyzero new --client you" },
     { prompt: "›", text: "scope + fixed-fee proposal", status: "24h" },
     { prompt: "›", text: "clickable prototype", status: "day 14" },
     { prompt: "›", text: "web app", status: "✓ live" },
@@ -71,13 +77,6 @@ export const stats: Stat[] = [
   { value: 14, suffix: " days", label: "To a clickable build" },
   { value: 2, suffix: " weeks", label: "Per sprint, every sprint ships" },
   { value: 1, suffix: " team", label: "Design, build & growth" },
-];
-
-export const principles: Principle[] = [
-  { title: "No middlemen", body: "You talk to the engineers and designers doing the work." },
-  { title: "Fixed fees", body: "Clear scope, clear price. If scope changes, we re-quote together." },
-  { title: "Ships every sprint", body: "Something real lands every two weeks." },
-  { title: "AI-accelerated, human-owned", body: "AI drafts and tests. People decide what ships." },
 ];
 
 export const closingCta = {

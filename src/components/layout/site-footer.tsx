@@ -44,7 +44,8 @@ export function SiteFooter() {
       <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
         <div className="max-w-xs">
           <Logo />
-          <p className="mt-5 text-[14px] leading-relaxed text-muted">{siteConfig.description}</p>
+          <p className="mt-5 text-[15px] font-semibold tracking-tight text-ink">{siteConfig.motto}</p>
+          <p className="mt-3 text-[14px] leading-relaxed text-muted">{siteConfig.description}</p>
           <a
             href={`mailto:${siteConfig.email}`}
             data-sound="click"

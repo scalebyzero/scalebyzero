@@ -1,4 +1,4 @@
-import { closingCta, hero, heroTerminal, principles, processSteps, stats, techStack } from "@/content/home";
+import { closingCta, hero, heroTerminal, processSteps, stats, techStack, zeroPromises } from "@/content/home";
 import { products } from "@/content/products";
 import { engagementModels, services } from "@/content/services";
 import type { Product, Service } from "@/types/content";
@@ -13,7 +13,7 @@ import type { Product, Service } from "@/types/content";
  */
 export const contentService = {
   getHome() {
-    return { hero, heroTerminal, techStack, processSteps, stats, principles, closingCta };
+    return { hero, heroTerminal, techStack, processSteps, stats, zeroPromises, closingCta };
   },
 
   getServices(): Service[] {

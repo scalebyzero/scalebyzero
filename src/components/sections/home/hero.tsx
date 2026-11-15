@@ -9,7 +9,7 @@ import { siteConfig } from "@/config/site";
 import { contentService } from "@/services/content.service";
 
 export function Hero() {
-  const { hero, heroTerminal } = contentService.getHome();
+  const { hero, heroTerminal, zeroPromises } = contentService.getHome();
 
   return (
     <section className="relative overflow-hidden border-b border-line" aria-labelledby="hero-title">
@@ -48,11 +48,10 @@ export function Hero() {
           </Reveal>
 
           <Reveal immediate delay={0.32}>
-            <ul className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px] text-muted">
-              {hero.microcopy.map((item) => (
-                <li key={item} className="flex items-center gap-2">
-                  <span className="size-1 bg-accent" aria-hidden />
-                  {item}
+            <ul aria-label="Our promise" className="mt-8 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[12px] text-muted">
+              {zeroPromises.map((promise) => (
+                <li key={promise.label}>
+                  <span className="font-semibold text-accent">0</span> {promise.label}
                 </li>
               ))}
             </ul>

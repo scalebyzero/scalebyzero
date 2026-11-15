@@ -1,23 +1,41 @@
-import { Check } from "lucide-react";
 import { CountUp } from "@/components/animations/count-up";
 import { Reveal } from "@/components/animations/reveal";
 import { Section, SectionHeader } from "@/components/ui/section";
+import { siteConfig } from "@/config/site";
 import { contentService } from "@/services/content.service";
 
-/** Commitments as counting stats, followed by the principles behind them. */
+/**
+ * The brand promise ("scalebyzero") as three numbers that count down to 0,
+ * followed by the delivery commitments as counting stats.
+ */
 export function WhyUsSection() {
-  const { stats, principles } = contentService.getHome();
+  const { zeroPromises, stats } = contentService.getHome();
 
   return (
     <Section id="why-us" tone="muted" aria-labelledby="why-us-title">
-      <SectionHeader
-        id="why-us-title"
-        eyebrow="Why teams pick us"
-        title="Senior people, fixed fees, and a release every sprint."
-      />
+      <SectionHeader id="why-us-title" eyebrow="The zero promise" title={`${siteConfig.name}.`} />
 
       {/* gap-px over a line-coloured background draws the 1px grid rules. */}
       <div className="grid gap-px border border-line bg-line">
+        <ul className="grid gap-px md:grid-cols-3">
+          {zeroPromises.map((promise, i) => (
+            <li key={promise.label} data-spotlight className="spotlight bg-surface p-7 md:p-10">
+              <Reveal delay={i * 0.08}>
+                <p className="flex items-baseline gap-3">
+                  <CountUp
+                    value={0}
+                    from={promise.from}
+                    duration={1.8}
+                    className="text-7xl font-semibold tracking-[-0.04em] text-accent tabular-nums md:text-8xl"
+                  />
+                  <span className="text-xl font-semibold tracking-tight">{promise.label}</span>
+                </p>
+                <p className="mt-6 max-w-xs text-[15px] leading-relaxed text-muted">{promise.body}</p>
+              </Reveal>
+            </li>
+          ))}
+        </ul>
+
         <dl className="grid grid-cols-2 gap-px lg:grid-cols-4">
           {stats.map((stat, i) => (
             <div key={stat.label} className="bg-surface p-6 md:p-8">
@@ -28,7 +46,7 @@ export function WhyUsSection() {
                     value={stat.value}
                     prefix={stat.prefix}
                     suffix={stat.suffix}
-                    className="block text-4xl font-semibold tracking-[-0.03em] md:text-5xl"
+                    className="block text-3xl font-semibold tracking-[-0.03em] md:text-4xl"
                   />
                   <span className="mt-2 block text-[14px] text-muted" aria-hidden>
                     {stat.label}
@@ -38,20 +56,6 @@ export function WhyUsSection() {
             </div>
           ))}
         </dl>
-
-        <ul className="grid gap-px md:grid-cols-2">
-          {principles.map((principle, i) => (
-            <li key={principle.title} className="flex gap-4 bg-surface p-6 md:p-8">
-              <span className="mt-0.5 grid size-6 shrink-0 place-items-center bg-accent-soft text-accent">
-                <Check className="size-3.5" strokeWidth={2.5} aria-hidden />
-              </span>
-              <Reveal delay={i * 0.05}>
-                <h3 className="text-[17px] font-semibold tracking-tight">{principle.title}</h3>
-                <p className="mt-1.5 text-[15px] leading-relaxed text-muted">{principle.body}</p>
-              </Reveal>
-            </li>
-          ))}
-        </ul>
       </div>
     </Section>
   );

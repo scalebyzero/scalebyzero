@@ -75,9 +75,11 @@ export interface Stat {
   label: string;
 }
 
-export interface Principle {
-  title: string;
+/** One of the brand's "zero" promises. The number counts down from `from` to 0. */
+export interface ZeroPromise {
+  label: string;
   body: string;
+  from: number;
 }
 
 export interface EngagementModel {

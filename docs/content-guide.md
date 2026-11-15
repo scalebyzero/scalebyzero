@@ -9,6 +9,7 @@ Tone: short, direct, confident. Concrete promises ("proposal in 24 hours") over 
 | Field | Effect |
 | --- | --- |
 | `name`, `legalName`, `tagline`, `description` | Header logo text, footer, metadata, JSON-LD, OG image |
+| `motto` | Brand promise line ("Zero middlemen. Zero surprise invoices. Zero wasted sprints.") in the footer |
 | `social` | Footer icons and JSON-LD `sameAs` |
 | `announcement` | Blue bar above the header. Set to `null` to hide |
 | `theme.default` | `"light"`, `"dark"` or `"system"` for first-time visitors |
@@ -18,7 +19,7 @@ Email, site URL and booking link come from env vars (see [deployment](deployment
 
 ## Homepage: `src/content/home.ts`
 
-`hero` (eyebrow, rotating words, CTAs, microcopy), `heroTerminal` (the typing terminal lines; `status` values starting with `✓` render green), `techStack` (ticker), `processSteps`, `stats` (numbers count up; use `prefix`/`suffix`), `principles`, `closingCta`.
+`hero` (eyebrow, rotating words, CTAs), `zeroPromises` (the brand promise: shown as `0 middlemen · …` under the hero buttons and as count-down cards in the "scalebyzero." section; `from` is the number each card counts down from), `heroTerminal` (the typing terminal lines; `status` values starting with `✓` render green), `techStack` (ticker), `processSteps`, `stats` (numbers count up; use `prefix`/`suffix`), `closingCta`.
 
 ## Services: `src/content/services.ts`
 
