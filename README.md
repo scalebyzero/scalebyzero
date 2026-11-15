@@ -1,36 +1,56 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# WorkSaaS: marketing site
 
-## Getting Started
+Marketing website for an IT services studio (web apps, mobile apps, AI solutions) with a showcase of in-house products. Built to start conversations: every page leads to a booked call or the contact form.
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · Motion · Zod. No backend; every route is statically prerendered.
+
+## Quick start
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+cp .env.example .env.local   # optional, see below
+npm run dev                  # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+| Script | Does |
+| --- | --- |
+| `npm run dev` | Dev server with Turbopack |
+| `npm run build` / `npm start` | Production build / serve it |
+| `npm run typecheck` | Generate route types + `tsc --noEmit` |
+| `npm run lint` / `lint:fix` | ESLint (Next core-web-vitals + TS) |
+| `npm run check` | Typecheck + lint |
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Pages
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+| Route | Purpose |
+| --- | --- |
+| `/` | Hero, stack ticker, services, products, process, why us, CTA |
+| `/services`, `/services/[slug]` | All services + engagement models; one page per service |
+| `/products`, `/products/[slug]` | Product showcase; one page per product |
+| `/contact` | Lead form (`?service=` / `?product=` pre-select an interest) |
 
-## Learn More
+Plus `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, a generated Open Graph image, 404 and error pages.
 
-To learn more about Next.js, take a look at the following resources:
+## Highlights
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- **Design:** off-white canvas, framed grid with guide lines, square corners, electric-blue accent, mono labels. Light and dark themes with a circular view-transition switch.
+- **Motion:** interactive particle "vector field" hero, typing terminal, word rotator, text scramble, scroll-linked process timeline, count-ups, cursor spotlights, marquee, scroll progress. All respect `prefers-reduced-motion`.
+- **Sound:** synthesised Web Audio UI sounds (no audio files), toggle in the header, preference remembered.
+- **Production basics:** typed env, SEO metadata + JSON-LD, security headers, a11y (skip link, focus styles, labelled controls), zod-validated form with honeypot.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Before launch
 
-## Deploy on Vercel
+1. Set your brand in `src/config/site.ts` (name, socials, announcement).
+2. Replace placeholder products in `src/content/products.ts`.
+3. Set `NEXT_PUBLIC_SITE_URL`, `NEXT_PUBLIC_CONTACT_EMAIL`, and ideally `NEXT_PUBLIC_CONTACT_ENDPOINT` + `NEXT_PUBLIC_BOOKING_URL`.
+4. Run `npm run check && npm run build`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Docs
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- [Architecture](docs/architecture.md): folders, data flow, rendering
+- [Design system](docs/design-system.md): tokens, components, layout rules
+- [Content guide](docs/content-guide.md): editing copy, services and products
+- [Motion & sound](docs/motion-and-sound.md): animation and audio building blocks
+- [Deployment](docs/deployment.md): env vars, hosting, form endpoints
+
+Working with Claude Code? See [CLAUDE.md](CLAUDE.md) and the project skills in `.claude/skills/`.

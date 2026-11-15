@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none">
+  <style>
+    .s { stroke: #1c1917; }
+    @media (prefers-color-scheme: dark) { .s { stroke: #f5f5f4; } }
+  </style>
+  <rect class="s" x="1.75" y="1.75" width="8.5" height="8.5" stroke-width="1.5"/>
+  <rect x="13" y="1" width="10" height="10" fill="#0a2bff"/>
+  <rect class="s" x="1.75" y="13.75" width="8.5" height="8.5" stroke-width="1.5"/>
+  <rect class="s" x="13.75" y="13.75" width="8.5" height="8.5" stroke-width="1.5"/>
+</svg>
