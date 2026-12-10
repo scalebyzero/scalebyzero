@@ -8,11 +8,9 @@ Motion should explain and delight, never block reading. Everything here respects
 | --- | --- | --- |
 | `Reveal` | Fade + rise + de-blur on scroll into view. `immediate` animates on mount (above the fold); `delay` for staggering. | Everywhere |
 | `ScrambleText` | Decodes text from random glyphs when visible. Best on mono text. | `Eyebrow`, 404 |
-| `WordRotator` | Cycles words with a blur-slide. | Hero headline |
 | `TypedTerminal` | Types terminal lines; statuses fade in when a line completes. | Hero |
 | `ParticleField` | Canvas dot field that gathers and links dots around the cursor. Pauses off-screen and in hidden tabs. | Hero background |
 | `CountUp` | Counts to a number when visible, without React re-renders. Set `from` above `value` to count **down** (the zero promise counts 6 → 0). | Why-us stats and zero promise |
-| `Marquee` | Infinite CSS ticker, pauses on hover. | Stack ticker |
 | `ScrollProgress` | Accent bar tracking page scroll. | Root layout |
 | `ProcessTimeline` | Rail fills with scroll; steps light up as it passes. | Process section |
 

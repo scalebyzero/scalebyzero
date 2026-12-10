@@ -26,7 +26,7 @@ grep -rn "PLACEHOLDER\|placeholder products" src/content
 
 - `src/config/site.ts`: real `name`, `legalName`, social URLs, sensible `announcement` (or `null`).
 - `src/content/products.ts`: placeholder products replaced (Relay/Fieldkit/Northstar are template data).
-- Stats and highlights are true for this business.
+- Stats and metrics are true for this business.
 - Env vars documented in `docs/deployment.md` are set in the hosting provider.
 
 ## 3. Visual QA (dev server + browser)
@@ -42,7 +42,7 @@ For `/`, `/services`, one `/services/<slug>`, `/products`, one `/products/<slug>
 
 - Tab through the header and a page: visible focus ring everywhere, skip link appears first.
 - Icon-only buttons have `aria-label`s; decorative visuals are `aria-hidden`.
-- Emulate `prefers-reduced-motion: reduce`: no word rotation, typing, particle drift, marquee or count-up; content still fully visible.
+- Emulate `prefers-reduced-motion: reduce`: no typing, particle drift or count-up; content still fully visible.
 
 ## 5. SEO
 

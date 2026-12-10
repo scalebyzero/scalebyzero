@@ -6,7 +6,7 @@ import { motion } from "motion/react";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
-import { budgetOptions, interestFromQuery, interestOptions } from "@/content/contact";
+import { budgetOptions, serviceOptions, timelineOptions } from "@/content/contact";
 import { siteConfig } from "@/config/site";
 import { useSound } from "@/hooks/use-sound";
 import type { ContactFieldErrors } from "@/lib/schemas/contact";
@@ -28,23 +28,24 @@ function text(data: FormData, key: string): string | undefined {
 }
 
 interface ContactFormProps {
-  /** slug → product name, used to prefill a demo request from `?product=`. */
-  productNames: Record<string, string>;
+  /** slug → name and matching service, used to prefill a demo request from `?product=`. */
+  products: Record<string, { name: string; service: string }>;
 }
 
 /**
  * Lead form. Validates with the shared zod schema, submits through
  * `contactService`, and gives audible + visual feedback.
  */
-export function ContactForm({ productNames }: ContactFormProps) {
+export function ContactForm({ products }: ContactFormProps) {
   const params = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null);
   const [state, setState] = useState<FormState>({ status: "idle" });
   const [pending, startTransition] = useTransition();
   const { play } = useSound();
 
-  const productName = productNames[params.get("product") ?? ""];
-  const preselected = productName ? "product-demo" : interestFromQuery[params.get("service") ?? ""];
+  const product = products[params.get("product") ?? ""];
+  const productName = product?.name;
+  const preselected = params.get("service") ?? product?.service;
   const errors = state.status === "invalid" ? state.errors : {};
   const errorFor = (key: keyof ContactFieldErrors) => errors[key]?.[0];
 
@@ -55,8 +56,9 @@ export function ContactForm({ productNames }: ContactFormProps) {
       name: text(data, "name"),
       email: text(data, "email"),
       company: text(data, "company"),
-      interests: data.getAll("interests").filter((v): v is string => typeof v === "string"),
-      budget: text(data, "budget"),
+      services: data.getAll("services").filter((v): v is string => typeof v === "string"),
+      budget: text(data, "budget") ?? "",
+      timeline: text(data, "timeline") ?? "",
       message: text(data, "message"),
       website: text(data, "website"),
     };
@@ -66,7 +68,7 @@ export function ContactForm({ productNames }: ContactFormProps) {
 
       if (result.ok) {
         play("success");
-        analytics.track("contact_submitted", { channel: result.channel });
+        analytics.track("form_submitted", { channel: result.channel });
         if (result.channel === "mailto") {
           setState({ status: "mailto", mailto: result.mailto });
           window.location.href = result.mailto;
@@ -116,28 +118,14 @@ export function ContactForm({ productNames }: ContactFormProps) {
         </Field>
       </div>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="company" label="Company" optional>
-          <Input id="company" name="company" autoComplete="organization" placeholder="Acme Inc." />
-        </Field>
-        <Field id="budget" label="Budget" optional>
-          <Select id="budget" name="budget" defaultValue="">
-            <option value="" disabled>
-              Select a range
-            </option>
-            {budgetOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
-        </Field>
-      </div>
+      <Field id="company" label="Company" optional>
+        <Input id="company" name="company" autoComplete="organization" placeholder="Acme Inc." />
+      </Field>
 
-      <fieldset>
-        <legend className="mb-3 text-sm font-medium text-ink">What can we help with?</legend>
+      <fieldset aria-describedby={errorFor("services") ? "services-msg" : undefined}>
+        <legend className="mb-3 text-sm font-medium text-ink">Which service?</legend>
         <div className="flex flex-wrap gap-2">
-          {interestOptions.map((option) => (
+          {serviceOptions.map((option) => (
             <label
               key={option.value}
               data-sound="click"
@@ -149,22 +137,67 @@ export function ContactForm({ productNames }: ContactFormProps) {
             >
               <input
                 type="checkbox"
-                name="interests"
+                name="services"
                 value={option.label}
                 defaultChecked={option.value === preselected}
+                aria-invalid={Boolean(errorFor("services"))}
                 className="sr-only"
               />
               {option.label}
             </label>
           ))}
         </div>
+        {errorFor("services") && (
+          <p id="services-msg" role="alert" className="mt-2 text-[13px] text-danger">
+            {errorFor("services")}
+          </p>
+        )}
       </fieldset>
+
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field id="budget" label="Budget" error={errorFor("budget")}>
+          <Select
+            id="budget"
+            name="budget"
+            defaultValue=""
+            aria-invalid={Boolean(errorFor("budget"))}
+            aria-describedby="budget-msg"
+          >
+            <option value="" disabled>
+              Select a range
+            </option>
+            {budgetOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </Select>
+        </Field>
+        <Field id="timeline" label="Timeline" error={errorFor("timeline")}>
+          <Select
+            id="timeline"
+            name="timeline"
+            defaultValue=""
+            aria-invalid={Boolean(errorFor("timeline"))}
+            aria-describedby="timeline-msg"
+          >
+            <option value="" disabled>
+              When do you want it live?
+            </option>
+            {timelineOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      </div>
 
       <Field id="message" label="Tell us about the project" error={errorFor("message")}>
         <Textarea
           id="message"
           name="message"
-          placeholder="What are you building, who is it for, and when do you want it live?"
+          placeholder="What are you building and who is it for?"
           defaultValue={productName ? `Hi! I'd like a demo of ${productName}.` : undefined}
           aria-invalid={Boolean(errorFor("message"))}
           aria-describedby="message-msg"
@@ -232,7 +265,7 @@ function SuccessPanel({ mailto }: { mailto?: string }) {
               or write to <span className="text-ink">{siteConfig.email}</span>.
             </>
           ) : (
-            "Thanks for reaching out. A founder will reply within one business day with next steps."
+            "Thanks for reaching out. One of the two engineers will reply within one business day with next steps."
           )}
         </p>
       </motion.div>

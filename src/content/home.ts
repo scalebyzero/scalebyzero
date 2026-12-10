@@ -1,59 +1,72 @@
-import type { ProcessStep, Stat, TerminalLine, ZeroPromise } from "@/types/content";
+import type { Faq, Founder, ProcessStep, StackGroup, Stat, TerminalLine, ZeroPromise } from "@/types/content";
 
+/** Static on purpose: name the buyer and the promise once. No rotating words. */
 export const hero = {
-  eyebrow: "Software studio · Web · Mobile · AI",
-  titleLead: "We build",
-  rotatingWords: ["web apps", "mobile apps", "AI agents", "products"],
-  titleTail: "that ship and scale.",
+  eyebrow: "For startups · Web · Mobile · MCP · AI",
+  title: "Web, mobile and AI products,",
+  titleAccent: "built to ship.",
   description:
-    "One senior team that designs, builds and grows your software, from the first sketch to production and beyond.",
-  primaryCta: "Book a 30-min call",
-  secondaryCta: { label: "See our products", href: "/products" },
+    "We design, build and run products for startups and growing businesses, from web and mobile apps to AI agents and assistant integrations. Flexible engagements, shaped around your goals.",
+  primaryCta: "Book a 30-min scoping call",
+  secondaryCta: { label: "See what a 1-week audit covers", href: "/services#audit" },
 };
 
-/** The brand promise: "scalebyzero. Zero middlemen. Zero surprise invoices. Zero wasted sprints." */
+/**
+ * The two founders, shown directly under the hero.
+ * TODO before launch: add both people. The section is hidden while this is empty,
+ * because a placeholder face is worse than none. Photos go in /public/team/.
+ *
+ * Example:
+ *   { name: "Full Name", role: "Co-founder · Web & AI", history: "Eight years building ... at ...",
+ *     photo: "/team/full-name.jpg", linkedin: "https://www.linkedin.com/in/..." }
+ */
+export const founders: Founder[] = [];
+
+/** The brand promise. Rendered once, in the why-us section, each with its "so that" clause. */
 export const zeroPromises: ZeroPromise[] = [
-  { label: "middlemen", body: "You talk to the engineers and designers doing the work.", from: 4 },
-  { label: "surprise invoices", body: "Fixed fees. If scope changes, we re-quote together first.", from: 3 },
-  { label: "wasted sprints", body: "Every two-week sprint ships something real.", from: 6 },
+  {
+    label: "middlemen",
+    body: "The person on your call writes the code, so nothing gets lost in between.",
+    from: 4,
+  },
+  {
+    label: "surprise invoices",
+    body: "Costs are agreed before work starts, so a change in scope never arrives as a surprise.",
+    from: 3,
+  },
+  {
+    label: "wasted sprints",
+    body: "Every two-week sprint ships something you can use, so no sprint is a status meeting.",
+    from: 6,
+  },
 ];
 
 export const heroTerminal: { title: string; lines: TerminalLine[] } = {
-  title: "~/your-next-product",
+  title: "~/your-product",
   lines: [
     { prompt: "$", text: "scalebyzero new --client you" },
-    { prompt: "›", text: "scope + fixed-fee proposal", status: "24h" },
-    { prompt: "›", text: "clickable prototype", status: "day 14" },
-    { prompt: "›", text: "web app", status: "✓ live" },
-    { prompt: "›", text: "ios + android", status: "✓ shipped" },
-    { prompt: "›", text: "ai agent", status: "✓ online" },
-    { prompt: "→", text: "ready to grow" },
+    { prompt: "›", text: "scoping call + proposal", status: "2 days" },
+    { prompt: "›", text: "clickable build", status: "day 14" },
+    { prompt: "›", text: "core flows with real users", status: "day 30" },
+    { prompt: "›", text: "launch", status: "day 60–90" },
+    { prompt: "→", text: "a release every sprint after" },
   ],
 };
 
-export const techStack = [
-  "Next.js",
-  "React",
-  "React Native",
-  "TypeScript",
-  "Node.js",
-  "Python",
-  "Swift",
-  "Kotlin",
-  "PostgreSQL",
-  "AWS",
-  "Claude",
-  "OpenAI",
-  "Stripe",
-  "Supabase",
-  "Docker",
+/** The spread, grouped by layer. List only what we would take on in a client build. */
+export const techStack: StackGroup[] = [
+  { label: "Web", items: ["TypeScript", "React", "Next.js", "Tailwind CSS"] },
+  { label: "Mobile", items: ["React Native", "Expo", "iOS", "Android"] },
+  { label: "Backend & data", items: ["Node.js", "Python", "PostgreSQL", "Redis", "Stripe"] },
+  { label: "AI & MCP", items: ["MCP", "Claude", "OpenAI", "RAG", "pgvector"] },
+  { label: "Cloud & delivery", items: ["AWS", "Vercel", "Docker", "GitHub Actions"] },
 ];
 
 export const processSteps: ProcessStep[] = [
   {
     marker: "Day 1",
     title: "Scope & proposal",
-    body: "A 30-minute call, then a fixed-fee proposal within 24 hours.",
+    body: "A 30-minute scoping call, then a proposal within two business days.",
   },
   {
     marker: "Day 14",
@@ -67,19 +80,40 @@ export const processSteps: ProcessStep[] = [
   },
   {
     marker: "Day 60–90",
-    title: "Launch & grow",
-    body: "Ship to production, then measure, iterate and scale.",
+    title: "Launch",
+    body: "In production, on your accounts, in your repository.",
   },
 ];
 
 export const stats: Stat[] = [
-  { value: 24, suffix: "h", label: "Proposal turnaround" },
+  { value: 2, suffix: " days", label: "To a proposal (business days)" },
   { value: 14, suffix: " days", label: "To a clickable build" },
   { value: 2, suffix: " weeks", label: "Per sprint, every sprint ships" },
-  { value: 1, suffix: " team", label: "Design, build & growth" },
+  { value: 2, label: "Senior engineers on your build" },
+];
+
+export const faqs: Faq[] = [
+  {
+    question: "How big is the team?",
+    answer:
+      "Two senior engineers. The people on the call are the people who write the code. There is no account manager and no junior bench.",
+  },
+  {
+    question: "Where are you based?",
+    answer: "India. We work remotely with startups and reply to every message within one business day.",
+  },
+  {
+    question: "How do you price?",
+    answer:
+      "Per project, based on what you need. You get a proposal within two business days of a 30-minute scoping call, and we agree any change in scope or cost with you before the work starts.",
+  },
+  {
+    question: "Who owns the code?",
+    answer: "You do. The repository, the infrastructure accounts and the IP in the delivered work are yours.",
+  },
 ];
 
 export const closingCta = {
   title: "Tell us what you're building.",
-  description: "A 30-minute call, a fixed-fee proposal in 24 hours, and no hard sell. Ever.",
+  description: "A 30-minute scoping call, then a proposal within two business days.",
 };

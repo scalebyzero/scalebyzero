@@ -11,7 +11,7 @@ import { ProductMock } from "@/components/visuals/product-mock";
 import { buildMetadata } from "@/lib/seo";
 import { contentService } from "@/services/content.service";
 import { padIndex } from "@/utils/format";
-import { withQuery } from "@/utils/url";
+import { withQuery, withUtm } from "@/utils/url";
 
 export function generateStaticParams() {
   return contentService.getProducts().map((product) => ({ slug: product.slug }));
@@ -21,7 +21,7 @@ export async function generateMetadata(props: PageProps<"/products/[slug]">): Pr
   const { slug } = await props.params;
   const product = contentService.getProductBySlug(slug);
   if (!product) return {};
-  return buildMetadata({ title: product.name, description: product.tagline, path: `/products/${product.slug}` });
+  return buildMetadata({ title: `${product.name}: ${product.category}`, description: product.tagline, path: `/products/${product.slug}` });
 }
 
 export default async function ProductPage(props: PageProps<"/products/[slug]">) {
@@ -37,7 +37,9 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
         eyebrow={product.category}
         meta={
           <>
-            <Tag>{product.tag}</Tag>
+            {product.tags.map((tag) => (
+              <Tag key={tag}>{tag}</Tag>
+            ))}
             <StatusBadge status={product.status} />
           </>
         }
@@ -48,9 +50,9 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
             <ButtonLink href={demoHref} size="lg" arrow>
               {product.status === "soon" ? "Join the waitlist" : "Request a demo"}
             </ButtonLink>
-            {product.url && (
-              <ButtonLink href={product.url} size="lg" variant="secondary" arrow>
-                Visit {product.name}
+            {product.tryUrl && (
+              <ButtonLink href={withUtm(product.tryUrl, "product-page")} size="lg" variant="secondary" arrow>
+                Try {product.name}
               </ButtonLink>
             )}
           </>
@@ -87,10 +89,12 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
               ))}
             </ul>
           </div>
-          <div className="md:text-right">
-            <p className="text-5xl font-semibold tracking-tight text-accent">{product.highlight.value}</p>
-            <p className="mt-1 text-[14px] text-muted">{product.highlight.label}</p>
-          </div>
+          {product.metric && (
+            <div className="md:text-right">
+              <p className="text-5xl font-semibold tracking-tight text-accent">{product.metric.value}</p>
+              <p className="mt-1 text-[14px] text-muted">{product.metric.label}</p>
+            </div>
+          )}
         </div>
       </Section>
 

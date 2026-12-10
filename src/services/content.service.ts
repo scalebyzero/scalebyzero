@@ -1,6 +1,8 @@
-import { closingCta, hero, heroTerminal, processSteps, stats, techStack, zeroPromises } from "@/content/home";
+import { caseStudies } from "@/content/case-studies";
+import { closingCta, faqs, founders, hero, heroTerminal, processSteps, stats, techStack, zeroPromises } from "@/content/home";
+import { mcpPage } from "@/content/mcp";
 import { products } from "@/content/products";
-import { engagementModels, services } from "@/content/services";
+import { auditOffer, includedInEveryBuild, services } from "@/content/services";
 import type { Product, Service } from "@/types/content";
 
 /**
@@ -13,27 +15,35 @@ import type { Product, Service } from "@/types/content";
  */
 export const contentService = {
   getHome() {
-    return { hero, heroTerminal, techStack, processSteps, stats, zeroPromises, closingCta };
+    return { hero, heroTerminal, founders, techStack, processSteps, stats, zeroPromises, faqs, closingCta };
+  },
+
+  getFaqs() {
+    return faqs;
   },
 
   getServices(): Service[] {
     return services;
   },
 
-  getFeaturedServices(): Service[] {
-    return services.filter((service) => service.featured);
+  getServiceById(id: string): Service | null {
+    return services.find((service) => service.id === id) ?? null;
   },
 
-  getSupportingServices(): Service[] {
-    return services.filter((service) => !service.featured);
+  getIncludedInEveryBuild() {
+    return includedInEveryBuild;
   },
 
-  getServiceBySlug(slug: string): Service | null {
-    return services.find((service) => service.slug === slug) ?? null;
+  getAuditOffer() {
+    return auditOffer;
   },
 
-  getEngagementModels() {
-    return engagementModels;
+  getCaseStudies() {
+    return caseStudies;
+  },
+
+  getMcpPage() {
+    return mcpPage;
   },
 
   getProducts(): Product[] {

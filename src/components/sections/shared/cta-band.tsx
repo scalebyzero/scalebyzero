@@ -12,7 +12,7 @@ interface CtaBandProps {
 }
 
 /** Dark closing call-to-action with a grid and a glow that follows the cursor. */
-export function CtaBand({ title, description, primaryLabel = "Book a 30-min call", primaryHref }: CtaBandProps) {
+export function CtaBand({ title, description, primaryLabel = "Book a 30-min scoping call", primaryHref }: CtaBandProps) {
   const { closingCta } = contentService.getHome();
 
   return (

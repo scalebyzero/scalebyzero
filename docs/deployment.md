@@ -69,4 +69,4 @@ Security headers (`nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-
 
 ## Analytics
 
-`src/services/analytics.service.ts` forwards events to whichever of Plausible, GA4 (`gtag`) or PostHog is installed. Add the provider's script in `src/app/layout.tsx` with `next/script`. Current events: `contact_submitted`, `sound_toggled`.
+`src/services/analytics.service.ts` forwards events to whichever of Plausible, GA4 (`gtag`) or PostHog is installed. Plausible loads when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set; add each event below as a goal there. Events: `call_booked` (from the embedded calendar; test with a real booking), `form_submitted`, `outbound_email_click`, `sound_toggled`.

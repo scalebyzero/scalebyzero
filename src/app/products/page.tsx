@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
+import { CaseStudiesSection } from "@/components/sections/shared/case-studies-section";
 import { CtaBand } from "@/components/sections/shared/cta-band";
 import { PageHero } from "@/components/sections/shared/page-hero";
 import { Section } from "@/components/ui/section";
@@ -13,7 +14,7 @@ import { cn } from "@/utils/cn";
 
 export const metadata = buildMetadata({
   title: "Products",
-  description: "Software we build, run and use ourselves: AI agents, mobile apps and analytics.",
+  description: "Relay, an AI support agent, HOF, a pickup football app, and Fieldkit, an offline-first field-team app. Software we build and run ourselves.",
   path: "/products",
 });
 
@@ -43,7 +44,9 @@ export default function ProductsPage() {
                   />
                   <div className="flex flex-col p-7 md:p-10">
                     <div className="flex flex-wrap items-center gap-3">
-                      <Tag>{product.tag}</Tag>
+                      {product.tags.map((tag) => (
+                        <Tag key={tag}>{tag}</Tag>
+                      ))}
                       <StatusBadge status={product.status} />
                     </div>
                     <h2 className="mt-6 text-3xl font-semibold tracking-tight">{product.name}</h2>
@@ -75,6 +78,8 @@ export default function ProductsPage() {
           ))}
         </ul>
       </Section>
+
+      <CaseStudiesSection />
 
       <CtaBand title="Want a product like these, built for you?" />
     </>

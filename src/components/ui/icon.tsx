@@ -1,5 +1,6 @@
 import {
   Bot,
+  Cable,
   Globe,
   Layers,
   Palette,
@@ -18,6 +19,7 @@ const ICONS: Record<IconKey, LucideIcon> = {
   globe: Globe,
   smartphone: Smartphone,
   bot: Bot,
+  cable: Cable,
   palette: Palette,
   plug: Plug,
   workflow: Workflow,

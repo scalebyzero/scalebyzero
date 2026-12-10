@@ -8,11 +8,12 @@ import { contentService } from "@/services/content.service";
 import type { NavItem } from "@/types/content";
 import { CurrentYear } from "./current-year";
 
+/** Only profiles that exist. An unset env var renders no icon (a bare x.com link is worse than none). */
 const SOCIALS = [
   { label: "X", href: siteConfig.social.x, Icon: XIcon },
   { label: "LinkedIn", href: siteConfig.social.linkedin, Icon: LinkedInIcon },
   { label: "GitHub", href: siteConfig.social.github, Icon: GitHubIcon },
-];
+].filter((social): social is typeof social & { href: string } => Boolean(social.href));
 
 function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
   return (
@@ -36,7 +37,9 @@ function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
 }
 
 export function SiteFooter() {
-  const serviceLinks = contentService.getServices().map((s) => ({ label: s.title, href: `/services/${s.slug}` }));
+  const serviceLinks = contentService
+    .getServices()
+    .map((s) => ({ label: s.title, href: s.page ?? `/services#${s.id}` }));
   const productLinks = contentService.getProducts().map((p) => ({ label: p.name, href: `/products/${p.slug}` }));
 
   return (
@@ -44,12 +47,14 @@ export function SiteFooter() {
       <Container className="grid gap-12 py-16 md:grid-cols-[1.4fr_1fr_1fr_1fr] md:py-20">
         <div className="max-w-xs">
           <Logo />
-          <p className="mt-5 text-[15px] font-semibold tracking-tight text-ink">{siteConfig.motto}</p>
-          <p className="mt-3 text-[14px] leading-relaxed text-muted">{siteConfig.description}</p>
+          <p className="mt-5 text-[14px] leading-relaxed text-muted">{siteConfig.description}</p>
+          <p className="mt-4 text-[14px] text-ink-2">
+            {siteConfig.legalName} · Based in {siteConfig.location}
+          </p>
           <a
             href={`mailto:${siteConfig.email}`}
             data-sound="click"
-            className="mt-6 inline-block font-mono text-[13px] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
+            className="mt-4 inline-block font-mono text-[13px] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
             {siteConfig.email}
           </a>
@@ -62,8 +67,9 @@ export function SiteFooter() {
       <div className="border-t border-line">
         <Container className="flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
           <p className="font-mono text-[12px] text-muted">
-            © <CurrentYear /> {siteConfig.legalName}. All rights reserved.
+            © <CurrentYear /> {siteConfig.legalName}, {siteConfig.location}. All rights reserved.
           </p>
+          {SOCIALS.length > 0 && (
           <ul className="flex items-center gap-1">
             {SOCIALS.map(({ label, href, Icon }) => (
               <li key={label}>
@@ -81,6 +87,7 @@ export function SiteFooter() {
               </li>
             ))}
           </ul>
+          )}
         </Container>
       </div>
     </footer>

@@ -5,8 +5,9 @@ export const contactSchema = z.object({
   name: z.string().trim().min(2, "Please tell us your name.").max(80, "That name is a bit long."),
   email: z.email("Enter a valid email address.").max(120),
   company: z.string().trim().max(120).optional().default(""),
-  interests: z.array(z.string().max(40)).max(10).default([]),
-  budget: z.string().max(40).optional().default(""),
+  services: z.array(z.string().max(40)).min(1, "Pick at least one, or the audit if you're not sure.").max(10),
+  budget: z.string().trim().min(1, "Pick a budget range (\"Not sure yet\" is fine).").max(40),
+  timeline: z.string().trim().min(1, "Pick a timeline.").max(40),
   message: z
     .string()
     .trim()

@@ -1,13 +1,13 @@
 import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { Reveal } from "@/components/animations/reveal";
-import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Tag } from "@/components/ui/tag";
 import { contentService } from "@/services/content.service";
+import { withUtm } from "@/utils/url";
 
-/** Our own products as rows: story on the left, a big highlight on the right. */
+/** Our own products side by side: what it is, one real number, and a way to try it. */
 export function ProductsSection() {
   const products = contentService.getProducts();
 
@@ -15,52 +15,61 @@ export function ProductsSection() {
     <Section id="products" tone="muted" aria-labelledby="products-title">
       <SectionHeader
         id="products-title"
-        eyebrow="Our products"
-        title="We don't just build for clients. We ship our own."
-        description="Products we design, run and improve every week. The same playbook goes into your build."
-        action={
-          <ButtonLink href="/products" variant="secondary" arrow>
-            Explore products
-          </ButtonLink>
-        }
+        eyebrow="Proof we ship"
+        title="We build our own products the way we'll build yours."
       />
 
-      <ul className="border border-line bg-surface">
+      <ul className="grid gap-px border border-line bg-line lg:grid-cols-3">
         {products.map((product, i) => (
-          <li key={product.slug} className="border-b border-line last:border-b-0">
-            <Reveal delay={i * 0.06}>
-              <Link
-                href={`/products/${product.slug}`}
-                data-spotlight
-                data-sound="click"
-                data-sound-hover="tick"
-                className="spotlight group grid md:grid-cols-[1fr_280px]"
-              >
-                <div className="p-7 md:p-8">
-                  <div className="flex flex-wrap items-center gap-3">
-                    <Tag>{product.tag}</Tag>
-                    <StatusBadge status={product.status} />
-                  </div>
-                  <h3 className="mt-5 flex items-center gap-3 text-2xl font-semibold tracking-tight">
-                    {product.name}
-                    <ArrowRight
-                      aria-hidden
-                      className="size-5 -translate-x-2 text-accent opacity-0 transition-all duration-300 group-hover:translate-x-0 group-hover:opacity-100"
-                    />
-                  </h3>
-                  <p className="mt-2 max-w-xl text-[15px] leading-relaxed text-muted">{product.tagline}</p>
+          <li key={product.slug} className="bg-surface">
+            <Reveal delay={i * 0.06} className="h-full">
+              <article data-spotlight className="spotlight flex h-full flex-col p-7 md:p-8">
+                <div className="flex flex-wrap items-center gap-3">
+                  {product.tags.map((tag) => (
+                    <Tag key={tag}>{tag}</Tag>
+                  ))}
+                  <StatusBadge status={product.status} />
                 </div>
+                <h3 className="mt-5 text-2xl font-semibold tracking-tight">{product.name}</h3>
+                <p className="mt-2 text-[15px] leading-relaxed text-muted">{product.tagline}</p>
 
-                <div className="flex flex-col justify-center border-t border-line p-7 md:items-end md:border-t-0 md:border-l md:p-8 md:text-right">
-                  <span className="text-4xl font-semibold tracking-tight text-ink/80 transition-colors duration-300 group-hover:text-accent">
-                    {product.highlight.value}
-                  </span>
-                  <span className="mt-1 text-[13px] text-muted">{product.highlight.label}</span>
-                  <span className="mt-4 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">
-                    {product.platforms.join(" · ")}
-                  </span>
+                {product.metric && (
+                  <p className="mt-8 border-t border-line pt-6">
+                    <span className="block text-4xl font-semibold tracking-tight text-accent">
+                      {product.metric.value}
+                    </span>
+                    <span className="mt-1 block text-[14px] text-muted">{product.metric.label}</span>
+                  </p>
+                )}
+
+                <div className="mt-auto flex flex-wrap items-center gap-x-6 gap-y-2 pt-8 text-[14px] font-medium">
+                  {product.tryUrl && (
+                    <a
+                      href={withUtm(product.tryUrl, "products")}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      data-sound="click"
+                      data-sound-hover="tick"
+                      className="group flex items-center gap-1.5 text-accent"
+                    >
+                      Try {product.name}
+                      <ArrowUpRight
+                        aria-hidden
+                        className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                      />
+                    </a>
+                  )}
+                  <Link
+                    href={`/products/${product.slug}`}
+                    data-sound="click"
+                    data-sound-hover="tick"
+                    className="group flex items-center gap-1.5 text-ink"
+                  >
+                    More on {product.name}
+                    <ArrowRight aria-hidden className="size-4 transition-transform duration-300 group-hover:translate-x-1" />
+                  </Link>
                 </div>
-              </Link>
+              </article>
             </Reveal>
           </li>
         ))}

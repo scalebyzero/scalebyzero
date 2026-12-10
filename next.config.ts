@@ -22,6 +22,19 @@ const nextConfig: NextConfig = {
   experimental: {
     optimizePackageImports: ["lucide-react", "motion"],
   },
+  /** Retired URLs. Keeps old links and search results working. */
+  async redirects() {
+    const to = (source: string, destination: string) => ({ source, destination, permanent: true });
+    return [
+      to("/services/web-apps", "/services#web"),
+      to("/services/mobile-apps", "/services#mobile"),
+      to("/services/ai-solutions", "/services#ai"),
+      to("/services/product-design", "/services"),
+      to("/services/backend-integrations", "/services"),
+      to("/services/workflow-automation", "/services#ai"),
+      to("/products/northstar", "/products"),
+    ];
+  },
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },

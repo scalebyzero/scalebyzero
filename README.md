@@ -24,17 +24,18 @@ npm run dev                  # http://localhost:3000
 
 | Route | Purpose |
 | --- | --- |
-| `/` | Hero, stack ticker, services, products, process, why us, CTA |
-| `/services`, `/services/[slug]` | All services + engagement models; one page per service |
+| `/` | Hero, founders (once added), services, stack, products, zero promise, process, FAQ, CTA |
+| `/services` | Four services as anchored sections, plus the 1-week audit |
+| `/mcp` | Search landing page for MCP server work |
 | `/products`, `/products/[slug]` | Product showcase; one page per product |
-| `/contact` | Lead form (`?service=` / `?product=` pre-select an interest) |
+| `/contact` | Lead form (`?service=` / `?product=` pre-select a service), embedded calendar |
 
 Plus `sitemap.xml`, `robots.txt`, `manifest.webmanifest`, a generated Open Graph image, 404 and error pages.
 
 ## Highlights
 
 - **Design:** off-white canvas, framed grid with guide lines, square corners, electric-blue accent, mono labels. Light and dark themes with a circular view-transition switch.
-- **Motion:** interactive particle "vector field" hero, typing terminal, word rotator, text scramble, scroll-linked process timeline, count-ups, cursor spotlights, marquee, scroll progress. All respect `prefers-reduced-motion`.
+- **Motion:** interactive particle "vector field" hero, typing terminal, text scramble, scroll-linked process timeline, count-ups, cursor spotlights, scroll progress. All respect `prefers-reduced-motion`.
 - **Sound:** synthesised Web Audio UI sounds (no audio files), toggle in the header, preference remembered.
 - **Production basics:** typed env, SEO metadata + JSON-LD, security headers, a11y (skip link, focus styles, labelled controls), zod-validated form with honeypot.
 

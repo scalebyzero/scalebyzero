@@ -14,7 +14,7 @@ src/
 ├── app/                      Routes (App Router). Pages compose sections.
 │   ├── layout.tsx            Fonts, theme init script, providers, header/footer, JSON-LD
 │   ├── page.tsx              Home
-│   ├── services/[slug]/      Service detail (+ loading.tsx)
+│   ├── services/ mcp/        Services and MCP landing page
 │   ├── products/[slug]/      Product detail (+ loading.tsx)
 │   ├── contact/              Lead form
 │   ├── sitemap.ts robots.ts manifest.ts opengraph-image.tsx icon.svg
@@ -23,7 +23,7 @@ src/
 │   ├── ui/                   Primitives (Button, Section, Container, Eyebrow, Tag, Field, Icon, Logo...)
 │   ├── layout/               SiteHeader, MobileNav, SiteFooter, ThemeToggle, SoundToggle...
 │   ├── sections/             home/, services/, shared/ (PageHero, CtaBand)
-│   ├── animations/           Reveal, ScrambleText, WordRotator, CountUp, Marquee, TypedTerminal, ParticleField...
+│   ├── animations/           Reveal, ScrambleText, CountUp, TypedTerminal, ParticleField...
 │   ├── visuals/              Illustrated product mocks
 │   ├── forms/                ContactForm
 │   └── providers/            AppProviders, SoundEffects, SpotlightEffects

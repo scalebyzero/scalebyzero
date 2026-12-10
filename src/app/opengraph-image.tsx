@@ -33,18 +33,13 @@ export default function OpengraphImage() {
           <div style={{ fontSize: 36, fontWeight: 700, letterSpacing: "-0.02em" }}>{siteConfig.name}</div>
         </div>
 
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 84, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.02 }}>
-          <div style={{ display: "flex" }}>We build software</div>
-          <div style={{ display: "flex", color: "#0a2bff" }}>that ships and scales.</div>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.02 }}>
+          <div style={{ display: "flex" }}>Web, mobile and AI.</div>
+          <div style={{ display: "flex", color: "#0a2bff" }}>Built to ship.</div>
         </div>
 
-        <div style={{ display: "flex", gap: 36, fontSize: 28, color: "#44403c" }}>
-          {["middlemen", "surprise invoices", "wasted sprints"].map((label) => (
-            <div key={label} style={{ display: "flex", gap: 10 }}>
-              <span style={{ color: "#0a2bff", fontWeight: 700 }}>0</span>
-              <span>{label}</span>
-            </div>
-          ))}
+        <div style={{ display: "flex", fontSize: 28, color: "#44403c" }}>
+          For startups · Flexible engagements · First build in 14 days
         </div>
       </div>
     ),

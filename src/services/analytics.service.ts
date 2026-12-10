@@ -5,6 +5,13 @@
  * With none installed, it logs in development and does nothing in production.
  */
 
+/** The conversion events we report on. Add new names here so they stay consistent. */
+export type AnalyticsEvent =
+  | "call_booked"
+  | "form_submitted"
+  | "outbound_email_click"
+  | "sound_toggled";
+
 type EventProps = Record<string, string | number | boolean | undefined>;
 
 interface AnalyticsWindow extends Window {
@@ -14,7 +21,7 @@ interface AnalyticsWindow extends Window {
 }
 
 export const analytics = {
-  track(event: string, props: EventProps = {}): void {
+  track(event: AnalyticsEvent, props: EventProps = {}): void {
     if (typeof window === "undefined") return;
     const w = window as AnalyticsWindow;
 
