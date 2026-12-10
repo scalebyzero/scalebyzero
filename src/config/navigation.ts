@@ -3,14 +3,15 @@ import type { NavItem } from "@/types/content";
 /** Primary header navigation. */
 export const mainNav: NavItem[] = [
   { label: "Services", href: "/services" },
+  { label: "MCP", href: "/mcp" },
   { label: "Products", href: "/products" },
-  { label: "Process", href: "/#process" },
   { label: "Contact", href: "/contact" },
 ];
 
 /** Extra footer links that aren't services or products. */
 export const companyNav: NavItem[] = [
   { label: "How we work", href: "/#process" },
-  { label: "Why us", href: "/#why-us" },
+  { label: "The zero promise", href: "/#why-us" },
+  { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];

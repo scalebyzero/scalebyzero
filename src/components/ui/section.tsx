@@ -11,6 +11,7 @@ interface SectionProps {
   /** `muted` gives the band a faint surface tint. */
   tone?: "default" | "muted";
   "aria-labelledby"?: string;
+  "aria-label"?: string;
 }
 
 /**

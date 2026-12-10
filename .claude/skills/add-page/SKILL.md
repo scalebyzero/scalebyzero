@@ -46,7 +46,7 @@ Cache Components is on, so:
 - Build metadata in `generateMetadata` with `buildMetadata({ title, description, path })`.
 - Add the generated URLs to `src/app/sitemap.ts`.
 
-Follow `src/app/services/[slug]/` as the reference implementation.
+Follow `src/app/products/[slug]/` as the reference implementation.
 
 ## Rules
 

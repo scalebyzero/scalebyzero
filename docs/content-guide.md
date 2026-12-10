@@ -19,50 +19,36 @@ Email, site URL and booking link come from env vars (see [deployment](deployment
 
 ## Homepage: `src/content/home.ts`
 
-`hero` (eyebrow, rotating words, CTAs), `zeroPromises` (the brand promise: shown as `0 middlemen · …` under the hero buttons and as count-down cards in the "scalebyzero." section; `from` is the number each card counts down from), `heroTerminal` (the typing terminal lines; `status` values starting with `✓` render green), `techStack` (ticker), `processSteps`, `stats` (numbers count up; use `prefix`/`suffix`), `closingCta`.
+`hero` (eyebrow, rotating words, CTAs), `zeroPromises` (the brand promise: shown as `0 middlemen · …` under the hero buttons and as count-down cards in the "scalebyzero." section; `from` is the number each card counts down from), `heroTerminal` (the typing terminal lines; `status` values starting with `✓` render green), `techStack` (grouped columns: `label` + `items`), `processSteps`, `stats` (numbers count up; use `prefix`/`suffix`), `closingCta`.
 
 ## Services: `src/content/services.ts`
 
-Each entry becomes a card, a row on `/services`, a page at `/services/<slug>`, a footer link and a sitemap entry.
+Each entry becomes a homepage card, an anchored section on `/services`, a footer link and a contact-form option. The `Service` type in `src/types/content.ts` documents the fields; No prices are published; they are agreed per project. `id` is both the anchor and the `?service=` value.
 
-```ts
-{
-  slug: "web-apps",              // URL; keep stable once live
-  title: "Web Apps",
-  icon: "globe",                 // IconKey, see src/types/content.ts
-  summary: "One line for cards.",
-  description: "Two or three sentences for the detail page.",
-  tags: ["saas", "dashboards"],  // shown as {saas}
-  deliverables: ["...", "..."],  // 4 works best (2×2 grid)
-  stack: ["Next.js", "..."],
-  timeline: "8–12 weeks",
-  engagement: "Fixed-fee project",
-  featured: true,                // true = large card on the homepage (keep exactly 3)
-}
-```
+`auditOffer` and `includedInEveryBuild` live in the same file. Copy for `/mcp` is in `src/content/mcp.ts`.
 
-To pre-select a contact-form interest from a service page, map the slug in `interestFromQuery` in `src/content/contact.ts`.
+## Founders: `src/content/home.ts`
 
-`engagementModels` (Build / Launch / Grow) power the "Ways to work with us" block on `/services`.
+`founders` is empty and the section under the hero is hidden until you fill it in. Add name, role, a one-line history, a photo in `public/team/` and a LinkedIn URL for both people.
 
 ## Products: `src/content/products.ts`
 
-> The three products shipped with the template (Relay, Fieldkit, Northstar) are **placeholders**. Replace them before launch.
+> Before launch, give Relay and Fieldkit a real `metric` and a `tryUrl`. Leave them unset rather than invent them.
 
 ```ts
 {
   slug: "relay",
   name: "Relay",
   category: "AI Agent",
-  tag: "ai agent",
+  tags: ["ai agent"],
   status: "live",                 // "live" | "beta" | "soon" ("soon" turns the CTA into "Join the waitlist")
   tagline: "One line.",
   description: "Used as the features heading on the detail page.",
   features: [{ title, body }],    // 4 works best
   platforms: ["Web", "iOS"],
-  highlight: { value: "24/7", label: "always-on support" },
+  metric: { value: "…", label: "…" },  // optional; one real, measured number
   visual: "agent",                // "agent" | "mobile" | "dashboard" illustrated mock
-  url: "https://...",             // optional "Visit" button
+  tryUrl: "https://...",          // optional "Try it" link
 }
 ```
 
@@ -72,7 +58,7 @@ Put images in `public/products/` and render them with `next/image` in place of `
 
 ## Contact form: `src/content/contact.ts`
 
-`interestOptions` (chips), `budgetOptions` (select), `interestFromQuery` (URL pre-selection), `contactSteps` (what happens next).
+`serviceOptions` (chips, generated from services), `budgetOptions` and `timelineOptions` (selects), `contactSteps` (what happens next).
 
 ## Navigation: `src/config/navigation.ts`
 

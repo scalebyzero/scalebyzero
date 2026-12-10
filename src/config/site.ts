@@ -7,21 +7,23 @@ import { env } from "@/config/env";
 export const siteConfig = {
   name: "scalebyzero",
   legalName: "scalebyzero",
-  tagline: "Software studio for web, mobile & AI",
-  /** Brand promise. Shown in the footer and social card; the hero and why-us use `zeroPromises`. */
-  motto: "Zero middlemen. Zero surprise invoices. Zero wasted sprints.",
+  tagline: "Web, mobile, MCP and AI for startups",
   description:
-    "We design, build and grow web apps, mobile apps and AI solutions. One senior team, from first sketch to production.",
+    "Two senior engineers building web apps, iOS and Android apps, MCP servers and AI agents for startups. Flexible engagements, first build in 14 days.",
   url: env.siteUrl,
   locale: "en_US",
   email: env.contactEmail,
-  /** Primary CTA destination. External booking link if configured, else the contact page. */
-  bookingHref: env.bookingUrl ?? "/contact",
-  social: {
-    x: "https://x.com/",
-    linkedin: "https://www.linkedin.com/",
-    github: "https://github.com/",
-  },
+  /** Stated plainly in the footer and structured data. */
+  location: "India",
+  /**
+   * Primary CTA destination. With a booking link configured, the calendar is embedded
+   * on /contact (so `call_booked` can be tracked); otherwise the contact form.
+   */
+  bookingHref: env.bookingUrl ? "/contact#book" : "/contact",
+  /** The scheduling link itself, embedded on /contact when set. */
+  bookingUrl: env.bookingUrl,
+  /** Only profiles that exist (set via env). Unset values render no icon. */
+  social: env.social,
   /** Thin bar above the header. Set to `null` to hide it. */
   announcement: {
     label: "Now booking",

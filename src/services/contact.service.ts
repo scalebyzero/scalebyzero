@@ -11,16 +11,17 @@ export type ContactResult =
   | { ok: false; reason: "network" | "server"; message: string };
 
 function buildMailto(data: ContactData): string {
-  const subject = `New project enquiry from ${data.name}`;
+  const subject = `New enquiry from ${data.name}: ${data.services.join(", ")}`;
   const lines = [
     `Name: ${data.name}`,
     `Email: ${data.email}`,
     data.company && `Company: ${data.company}`,
-    data.interests.length > 0 && `Interested in: ${data.interests.join(", ")}`,
-    data.budget && `Budget: ${data.budget}`,
+    `Services: ${data.services.join(", ")}`,
+    `Budget: ${data.budget}`,
+    `Timeline: ${data.timeline}`,
     "",
     data.message,
-  ].filter((line) => line !== false && line !== "" && line !== undefined);
+  ].filter((line) => line !== "" && line !== undefined);
   const body = lines.join("\n");
   return `mailto:${siteConfig.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
@@ -28,8 +29,9 @@ function buildMailto(data: ContactData): string {
 /**
  * Submits a contact enquiry.
  *
- * - With `NEXT_PUBLIC_CONTACT_ENDPOINT` set, POSTs JSON to it (Formspree,
- *   Basin, a webhook, or your own API later on).
+ * - With `NEXT_PUBLIC_CONTACT_ENDPOINT` set, POSTs JSON to it. Point it at a
+ *   service that delivers to the real inbox AND alerts Slack or Telegram
+ *   (Formspree/Basin integrations, or an n8n/Make/Zapier webhook).
  * - Without it, returns a prefilled `mailto:` link so no lead is lost while
  *   there is no backend.
  */
@@ -52,8 +54,9 @@ export async function submitContact(input: unknown): Promise<ContactResult> {
     name: data.name,
     email: data.email,
     company: data.company,
-    interests: data.interests,
+    services: data.services,
     budget: data.budget,
+    timeline: data.timeline,
     message: data.message,
   };
 

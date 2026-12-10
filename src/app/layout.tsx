@@ -1,10 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, JetBrains_Mono } from "next/font/google";
+import Script from "next/script";
 import { ScrollProgress } from "@/components/animations/scroll-progress";
 import { AnnouncementBar } from "@/components/layout/announcement-bar";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
 import { AppProviders } from "@/components/providers/app-providers";
+import { env } from "@/config/env";
 import { siteConfig } from "@/config/site";
 import { buildMetadata, organizationJsonLd, serializeJsonLd } from "@/lib/seo";
 import { getThemeInitScript } from "@/utils/theme";
@@ -30,7 +32,7 @@ export const metadata: Metadata = {
     template: `%s · ${siteConfig.name}`,
   },
   applicationName: siteConfig.name,
-  keywords: ["web app development", "mobile app development", "AI solutions", "AI agents", "software studio"],
+  ...(env.googleSiteVerification && { verification: { google: env.googleSiteVerification } }),
 };
 
 export const viewport: Viewport = {
@@ -69,6 +71,14 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(organizationJsonLd()) }}
         />
+        {env.plausibleDomain && (
+          <>
+            <Script id="plausible-queue" strategy="beforeInteractive">
+              {"window.plausible=window.plausible||function(){(window.plausible.q=window.plausible.q||[]).push(arguments)}"}
+            </Script>
+            <Script defer data-domain={env.plausibleDomain} src="https://plausible.io/js/script.js" />
+          </>
+        )}
       </body>
     </html>
   );

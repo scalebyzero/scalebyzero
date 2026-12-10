@@ -1,34 +1,30 @@
+import { services } from "@/content/services";
+
 /** Options and copy for the contact form. */
 
-export const interestOptions = [
-  { value: "web-app", label: "Web app" },
-  { value: "mobile-app", label: "Mobile app" },
-  { value: "ai-solution", label: "AI solution" },
-  { value: "product-design", label: "Product design" },
-  { value: "automation", label: "Automation" },
-  { value: "product-demo", label: "Product demo" },
+/** The four services plus the audit. `value` is the service `id` (also the `?service=` query value). */
+export const serviceOptions = [
+  ...services.map((service) => ({ value: service.id, label: service.label })),
+  { value: "audit", label: "1-week audit" },
 ] as const;
 
 export const budgetOptions = [
-  "Not sure yet",
   "Under $10k",
   "$10k – $25k",
   "$25k – $50k",
   "$50k+",
+  "Not sure yet",
 ] as const;
 
-/** Maps `?service=` / `?product=` query values to a pre-selected interest. */
-export const interestFromQuery: Record<string, string> = {
-  "web-apps": "web-app",
-  "mobile-apps": "mobile-app",
-  "ai-solutions": "ai-solution",
-  "product-design": "product-design",
-  "workflow-automation": "automation",
-  "backend-integrations": "web-app",
-};
+export const timelineOptions = [
+  "Within a month",
+  "In 1–3 months",
+  "In 3–6 months",
+  "Just exploring",
+] as const;
 
 export const contactSteps = [
-  { title: "We reply within one business day", body: "From a founder, not a sales rep." },
+  { title: "We reply within one business day", body: "From one of the two engineers, not a sales rep." },
   { title: "30-minute scoping call", body: "We ask the questions that shape a good build." },
-  { title: "Fixed-fee proposal in 24 hours", body: "Scope, timeline and price. No decks." },
+  { title: "Proposal in two business days", body: "Scope, timeline and price. No decks." },
 ];

@@ -16,6 +16,7 @@ export function ProductMock({ visual, className }: { visual: ProductVisual; clas
       {visual === "agent" && <AgentMock />}
       {visual === "mobile" && <MobileMock />}
       {visual === "dashboard" && <DashboardMock />}
+      {visual === "match" && <MatchMock />}
     </div>
   );
 }
@@ -72,6 +73,34 @@ function MobileMock() {
               <Bar className="w-20" />
               <Bar className="mt-1.5 w-12 bg-line/70" />
             </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+const STATS = [
+  ["PAC", 82],
+  ["SHO", 76],
+  ["PAS", 88],
+  ["DEF", 64],
+] as const;
+
+/** A player card with sample ratings. */
+function MatchMock() {
+  return (
+    <div className="mx-auto w-48 animate-float border border-line-strong bg-surface shadow-[0_30px_60px_-30px_rgb(0_0_0/0.35)]">
+      <div className="bg-accent p-4 text-accent-ink">
+        <span className="font-mono text-[10px] uppercase tracking-widest">player card</span>
+        <span className="mt-2 block text-4xl font-semibold tracking-tight">84</span>
+        <Bar className="mt-3 w-24 bg-white/60" />
+      </div>
+      <div className="grid grid-cols-2 gap-px bg-line">
+        {STATS.map(([label, value]) => (
+          <div key={label} className="flex items-baseline justify-between bg-surface p-3">
+            <span className="font-mono text-[10px] uppercase tracking-widest text-muted">{label}</span>
+            <span className="text-lg font-semibold">{value}</span>
           </div>
         ))}
       </div>

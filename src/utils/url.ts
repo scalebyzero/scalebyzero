@@ -19,3 +19,17 @@ export function withQuery(path: string, params: Record<string, string | undefine
   const query = search.toString();
   return query ? `${path}?${query}` : path;
 }
+
+/**
+ * Tag an outbound link so the destination's analytics can attribute the visit.
+ * Leaves mailto/tel and same-site links alone, and keeps any UTM already set.
+ */
+export function withUtm(href: string, campaign = "site"): string {
+  if (!/^https?:\/\//.test(href)) return href;
+  const url = new URL(href);
+  if (url.origin === new URL(env.siteUrl).origin || url.searchParams.has("utm_source")) return href;
+  url.searchParams.set("utm_source", "scalebyzero.com");
+  url.searchParams.set("utm_medium", "referral");
+  url.searchParams.set("utm_campaign", campaign);
+  return url.toString();
+}

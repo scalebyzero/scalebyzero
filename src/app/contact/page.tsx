@@ -1,18 +1,19 @@
 import { Suspense } from "react";
 import { Reveal } from "@/components/animations/reveal";
 import { ContactForm } from "@/components/forms/contact-form";
+import { BookingEmbed } from "@/components/sections/shared/booking-embed";
 import { Container } from "@/components/ui/container";
 import { Eyebrow } from "@/components/ui/eyebrow";
 import { siteConfig } from "@/config/site";
 import { contactSteps } from "@/content/contact";
 import { buildMetadata } from "@/lib/seo";
 import { contentService } from "@/services/content.service";
-import { isExternalHref } from "@/utils/url";
 import { padIndex } from "@/utils/format";
 
 export const metadata = buildMetadata({
-  title: "Contact",
-  description: "Tell us what you're building. A fixed-fee proposal within 24 hours of our call.",
+  title: "Book a scoping call",
+  description:
+    "Book a 30-minute scoping call or send your budget and timeline. We reply within one business day, with a proposal in two.",
   path: "/contact",
 });
 
@@ -31,10 +32,15 @@ function FormSkeleton() {
 }
 
 export default function ContactPage() {
-  const productNames = Object.fromEntries(contentService.getProducts().map((p) => [p.slug, p.name]));
-  const hasBookingLink = isExternalHref(siteConfig.bookingHref);
+  // Which service a demo request for each product preselects.
+  const serviceForVisual = { agent: "ai", mobile: "mobile", dashboard: "web", match: "mobile" } as const;
+  const products = Object.fromEntries(
+    contentService.getProducts().map((p) => [p.slug, { name: p.name, service: serviceForVisual[p.visual] }]),
+  );
+  const { bookingUrl } = siteConfig;
 
   return (
+    <>
     <section className="relative overflow-hidden border-b border-line">
       <div aria-hidden className="absolute inset-0 bg-dots mask-fade-b" />
       <Container className="relative grid gap-14 py-16 md:py-24 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
@@ -71,15 +77,10 @@ export default function ContactPage() {
                   {siteConfig.email}
                 </a>
               </p>
-              {hasBookingLink && (
+              {bookingUrl && (
                 <p className="text-muted">
                   Or{" "}
-                  <a
-                    href={siteConfig.bookingHref}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="text-ink underline underline-offset-4 hover:text-accent"
-                  >
+                  <a href="#book" className="text-ink underline underline-offset-4 hover:text-accent">
                     pick a time on the calendar
                   </a>
                 </p>
@@ -91,11 +92,13 @@ export default function ContactPage() {
         <Reveal immediate delay={0.12}>
           <div className="border border-line bg-surface p-6 shadow-[0_24px_60px_-35px_rgb(0_0_0/0.25)] md:p-10">
             <Suspense fallback={<FormSkeleton />}>
-              <ContactForm productNames={productNames} />
+              <ContactForm products={products} />
             </Suspense>
           </div>
         </Reveal>
       </Container>
     </section>
+    {bookingUrl && <BookingEmbed bookingUrl={bookingUrl} />}
+    </>
   );
 }
