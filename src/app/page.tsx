@@ -5,7 +5,6 @@ import { Hero } from "@/components/sections/home/hero";
 import { ProcessSection } from "@/components/sections/home/process-section";
 import { ProductsSection } from "@/components/sections/home/products-section";
 import { ServicesSection } from "@/components/sections/home/services-section";
-import { TechStack } from "@/components/sections/home/tech-stack";
 import { WhyUsSection } from "@/components/sections/home/why-us-section";
 import { CtaBand } from "@/components/sections/shared/cta-band";
 import { siteConfig } from "@/config/site";
@@ -13,7 +12,7 @@ import { buildMetadata, faqJsonLd, serializeJsonLd } from "@/lib/seo";
 import { contentService } from "@/services/content.service";
 
 export const metadata = buildMetadata({
-  title: { absolute: `${siteConfig.name}: web apps, mobile apps, MCP servers and AI agents for startups` },
+  title: { absolute: `${siteConfig.name}: AI agents, MCP servers, web and mobile apps for startups` },
   path: "/",
 });
 
@@ -25,9 +24,8 @@ export default function HomePage() {
       <Hero />
       <FoundersSection />
       <ServicesSection />
-      <TechStack />
-      <ProductsSection />
       <CaseStudiesSection />
+      <ProductsSection />
       <WhyUsSection />
       <ProcessSection />
       <FaqSection />

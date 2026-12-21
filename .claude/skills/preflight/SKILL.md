@@ -25,7 +25,7 @@ grep -rn "PLACEHOLDER\|placeholder products" src/content
 ```
 
 - `src/config/site.ts`: real `name`, `legalName`, social URLs, sensible `announcement` (or `null`).
-- `src/content/products.ts`: placeholder products replaced (Relay/Fieldkit/Northstar are template data).
+- `src/content/products.ts`: every product listed is real, with a true `metric` and a working `tryUrl` (or neither).
 - Stats and metrics are true for this business.
 - Env vars documented in `docs/deployment.md` are set in the hosting provider.
 
@@ -33,7 +33,7 @@ grep -rn "PLACEHOLDER\|placeholder products" src/content
 
 For `/`, `/services`, one `/services/<slug>`, `/products`, one `/products/<slug>`, `/contact`, and a 404 URL:
 
-- Light and dark theme (toggle in the header).
+- Light and dark theme (emulate `prefers-color-scheme`; the site follows the system setting).
 - Desktop (1440px) and mobile (375px): no horizontal scroll (`document.documentElement.scrollWidth === clientWidth`), mobile menu opens/closes.
 - No console errors or Next dev-overlay issues.
 - Contact form: empty submit shows inline errors and focuses the first invalid field; `?service=ai-solutions` pre-selects the chip.

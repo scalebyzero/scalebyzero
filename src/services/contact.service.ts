@@ -17,7 +17,6 @@ function buildMailto(data: ContactData): string {
     `Email: ${data.email}`,
     data.company && `Company: ${data.company}`,
     `Services: ${data.services.join(", ")}`,
-    `Budget: ${data.budget}`,
     `Timeline: ${data.timeline}`,
     "",
     data.message,
@@ -55,7 +54,6 @@ export async function submitContact(input: unknown): Promise<ContactResult> {
     email: data.email,
     company: data.company,
     services: data.services,
-    budget: data.budget,
     timeline: data.timeline,
     message: data.message,
   };

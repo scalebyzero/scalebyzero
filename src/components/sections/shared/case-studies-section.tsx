@@ -9,7 +9,7 @@ export function CaseStudiesSection() {
   if (caseStudies.length === 0) return null;
 
   return (
-    <Section id="work" aria-labelledby="work-title">
+    <Section id="work" tone="muted" aria-labelledby="work-title">
       <SectionHeader id="work-title" eyebrow="Selected work" title="What we've built for others." />
       <ul className="grid gap-px border border-line bg-line">
         {caseStudies.map((study) => (

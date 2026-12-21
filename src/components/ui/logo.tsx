@@ -25,7 +25,6 @@ export function Logo({ className, onClick }: { className?: string; onClick?: () 
       href="/"
       onClick={onClick}
       aria-label={`${siteConfig.name} home`}
-      data-sound="click"
       className={cn("group flex items-center gap-2.5 text-ink", className)}
     >
       <LogoMark className="size-[22px]" />

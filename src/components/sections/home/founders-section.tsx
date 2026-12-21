@@ -52,7 +52,6 @@ export function FoundersSection() {
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${founder.name} on LinkedIn`}
-                      data-sound="click"
                       className="text-muted transition-colors hover:text-accent"
                     >
                       <LinkedInIcon className="size-4" />

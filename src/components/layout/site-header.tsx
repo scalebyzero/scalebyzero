@@ -9,27 +9,22 @@ import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
-import { useSound } from "@/hooks/use-sound";
 import { cn } from "@/utils/cn";
 import { MobileNav } from "./mobile-nav";
-import { SoundToggle } from "./sound-toggle";
-import { ThemeToggle } from "./theme-toggle";
 
 function isActive(pathname: string, href: string): boolean {
   if (href.includes("#")) return false;
   return href === "/" ? pathname === "/" : pathname === href || pathname.startsWith(`${href}/`);
 }
 
-/** Sticky header in the framed grid: logo, nav, sound + theme cells, and a full-height CTA. */
+/** Sticky header in the framed grid: logo, nav and a full-height CTA. */
 export function SiteHeader() {
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [menuTop, setMenuTop] = useState(64);
-  const { play } = useSound();
 
   const toggleMenu = () => {
-    play(open ? "toggleOff" : "whoosh");
     if (!open && headerRef.current) setMenuTop(headerRef.current.getBoundingClientRect().bottom);
     setOpen((value) => !value);
   };
@@ -50,8 +45,6 @@ export function SiteHeader() {
                     <Link
                       href={item.href}
                       aria-current={active ? "page" : undefined}
-                      data-sound="click"
-                      data-sound-hover="tick"
                       className={cn(
                         "relative px-3 py-2 text-[14px] transition-colors hover:text-ink",
                         active ? "text-ink" : "text-ink-2",
@@ -68,8 +61,6 @@ export function SiteHeader() {
         </div>
 
         <div className="flex items-stretch">
-          <SoundToggle className="w-12 border-l border-line" />
-          <ThemeToggle className="hidden w-12 border-l border-line sm:grid" />
           <ButtonLink
             href={siteConfig.bookingHref}
             size="md"

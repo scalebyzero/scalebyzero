@@ -2,7 +2,7 @@
 
 # scalebyzero marketing site
 
-Marketing site for an IT services studio: web apps, mobile apps, AI solutions, plus a showcase of in-house products. Goal: turn visitors into booked calls and contact-form leads.
+Marketing site for an IT services studio: AI agents, MCP servers, web apps, mobile apps, plus a showcase of projects. Goal: turn visitors into booked calls and contact-form leads.
 
 ## Stack
 
@@ -29,20 +29,22 @@ No test suite by design. Verify UI changes in the browser (light + dark, desktop
 | `src/components/ui/` | Primitives: `Button`, `Section`, `Container`, `Eyebrow`, `Tag`, `Field`... |
 | `src/components/sections/` | Page sections grouped by page (`home/`, `services/`, `shared/`). |
 | `src/components/animations/` | Reusable motion pieces (`Reveal`, `ScrambleText`, `ParticleField`...). |
-| `src/components/layout/` | Header, footer, mobile nav, theme + sound toggles. |
-| `src/components/providers/` | Client providers and global delegated effects (sound, spotlight). |
+| `src/components/layout/` | Header, footer, mobile nav. |
+| `src/components/providers/` | Client providers and global delegated effects (analytics, spotlight). |
 | `src/content/` | All copy and data (services, products, home, contact). Edit here, not in components. |
-| `src/services/` | Side effects and data access: `content`, `contact`, `analytics`, `audio/`. |
-| `src/config/` | `site.ts` (brand, toggles), `env.ts` (typed env), `navigation.ts`. |
-| `src/utils/` | Pure helpers (`cn`, `url`, `format`, `theme`, `storage`, `http`, `motion`). |
+| `src/services/` | Side effects and data access: `content`, `contact`, `analytics`. |
+| `src/config/` | `site.ts` (brand, announcement), `env.ts` (typed env), `navigation.ts`. |
+| `src/utils/` | Pure helpers (`cn`, `url`, `format`, `http`, `motion`). |
 | `src/lib/` | `seo.ts` metadata builder, `schemas/` (zod). |
-| `docs/` | Architecture, design system, content, motion & sound, deployment. |
+| `docs/` | Architecture, design system, content, motion, deployment. |
 
 ## Rules
 
 - **Content goes through `contentService`.** Pages and sections never import `src/content/*` directly (exception: small option lists in `content/contact.ts`).
+- **AI first.** List AI agents and MCP before web and mobile everywhere: headlines, services, metadata, social card.
 - **Server components by default.** Add `"use client"` only for state, effects or browser APIs. Keep client components leaf-sized.
-- **Sounds and spotlight are declarative.** Use `data-sound="click"`, `data-sound-hover="tick"`, `data-spotlight` + `spotlight` class. Don't add per-component listeners. `Button`/`ButtonLink` already carry sound attributes.
+- **Spotlight is declarative.** Use `data-spotlight` + the `spotlight` class. Don't add per-component listeners.
+- **Theme follows the system.** Dark tokens live under `@media (prefers-color-scheme: dark)` in `globals.css`. No toggle, script or saved preference.
 - **Design tokens only.** Use semantic classes (`bg-surface`, `text-muted`, `border-line`, `text-accent`). Never hard-code hex in components (the dark `CtaBand` is the one deliberate exception).
 - **Square corners, 1px `border-line` rules, mono uppercase eyebrows.** See `docs/design-system.md`.
 - **Every section uses `<Section>`** so the framed guide lines align; headings via `<SectionHeader>`.
@@ -53,4 +55,4 @@ No test suite by design. Verify UI changes in the browser (light + dark, desktop
 
 ## Project skills
 
-Use these in `.claude/skills/` for common tasks: `add-section`, `add-page`, `add-offering` (service or product), `add-sound`, `preflight` (pre-ship checks).
+Use these in `.claude/skills/` for common tasks: `add-section`, `add-page`, `add-offering` (service or product), `preflight` (pre-ship checks).

@@ -6,12 +6,12 @@ import { motion } from "motion/react";
 import { useRef, useState, useTransition, type FormEvent } from "react";
 import { Button } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
-import { budgetOptions, serviceOptions, timelineOptions } from "@/content/contact";
+import { serviceOptions, timelineOptions } from "@/content/contact";
 import { siteConfig } from "@/config/site";
-import { useSound } from "@/hooks/use-sound";
 import type { ContactFieldErrors } from "@/lib/schemas/contact";
 import { analytics } from "@/services/analytics.service";
 import { submitContact } from "@/services/contact.service";
+import type { Product } from "@/types/content";
 import { cn } from "@/utils/cn";
 import { EASE_OUT_EXPO } from "@/utils/motion";
 
@@ -28,23 +28,21 @@ function text(data: FormData, key: string): string | undefined {
 }
 
 interface ContactFormProps {
-  /** slug → name and matching service, used to prefill a demo request from `?product=`. */
-  products: Record<string, { name: string; service: string }>;
+  /** slug → name, kind and matching service, used to prefill the message from `?product=`. */
+  products: Record<string, { name: string; kind: Product["kind"]; service: string }>;
 }
 
 /**
  * Lead form. Validates with the shared zod schema, submits through
- * `contactService`, and gives audible + visual feedback.
+ * `contactService`, and gives inline feedback.
  */
 export function ContactForm({ products }: ContactFormProps) {
   const params = useSearchParams();
   const formRef = useRef<HTMLFormElement>(null);
   const [state, setState] = useState<FormState>({ status: "idle" });
   const [pending, startTransition] = useTransition();
-  const { play } = useSound();
 
   const product = products[params.get("product") ?? ""];
-  const productName = product?.name;
   const preselected = params.get("service") ?? product?.service;
   const errors = state.status === "invalid" ? state.errors : {};
   const errorFor = (key: keyof ContactFieldErrors) => errors[key]?.[0];
@@ -57,7 +55,6 @@ export function ContactForm({ products }: ContactFormProps) {
       email: text(data, "email"),
       company: text(data, "company"),
       services: data.getAll("services").filter((v): v is string => typeof v === "string"),
-      budget: text(data, "budget") ?? "",
       timeline: text(data, "timeline") ?? "",
       message: text(data, "message"),
       website: text(data, "website"),
@@ -67,7 +64,6 @@ export function ContactForm({ products }: ContactFormProps) {
       const result = await submitContact(input);
 
       if (result.ok) {
-        play("success");
         analytics.track("form_submitted", { channel: result.channel });
         if (result.channel === "mailto") {
           setState({ status: "mailto", mailto: result.mailto });
@@ -78,7 +74,6 @@ export function ContactForm({ products }: ContactFormProps) {
         return;
       }
 
-      play("error");
       if (result.reason === "validation") {
         setState({ status: "invalid", errors: result.fieldErrors });
         requestAnimationFrame(() => formRef.current?.querySelector<HTMLElement>("[aria-invalid='true']")?.focus());
@@ -118,9 +113,29 @@ export function ContactForm({ products }: ContactFormProps) {
         </Field>
       </div>
 
-      <Field id="company" label="Company" optional>
-        <Input id="company" name="company" autoComplete="organization" placeholder="Acme Inc." />
-      </Field>
+      <div className="grid gap-6 sm:grid-cols-2">
+        <Field id="company" label="Company" optional>
+          <Input id="company" name="company" autoComplete="organization" placeholder="Acme Inc." />
+        </Field>
+        <Field id="timeline" label="Timeline" error={errorFor("timeline")}>
+          <Select
+            id="timeline"
+            name="timeline"
+            defaultValue=""
+            aria-invalid={Boolean(errorFor("timeline"))}
+            aria-describedby="timeline-msg"
+          >
+            <option value="" disabled>
+              When do you want it live?
+            </option>
+            {timelineOptions.map((option) => (
+              <option key={option} value={option}>
+                {option}
+              </option>
+            ))}
+          </Select>
+        </Field>
+      </div>
 
       <fieldset aria-describedby={errorFor("services") ? "services-msg" : undefined}>
         <legend className="mb-3 text-sm font-medium text-ink">Which service?</legend>
@@ -128,7 +143,6 @@ export function ContactForm({ products }: ContactFormProps) {
           {serviceOptions.map((option) => (
             <label
               key={option.value}
-              data-sound="click"
               className={cn(
                 "cursor-pointer border border-line bg-surface px-3 py-2 text-[14px] text-ink-2 transition-colors select-none",
                 "hover:border-line-strong has-checked:border-accent has-checked:bg-accent-soft has-checked:text-accent",
@@ -154,51 +168,17 @@ export function ContactForm({ products }: ContactFormProps) {
         )}
       </fieldset>
 
-      <div className="grid gap-6 sm:grid-cols-2">
-        <Field id="budget" label="Budget" error={errorFor("budget")}>
-          <Select
-            id="budget"
-            name="budget"
-            defaultValue=""
-            aria-invalid={Boolean(errorFor("budget"))}
-            aria-describedby="budget-msg"
-          >
-            <option value="" disabled>
-              Select a range
-            </option>
-            {budgetOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
-        </Field>
-        <Field id="timeline" label="Timeline" error={errorFor("timeline")}>
-          <Select
-            id="timeline"
-            name="timeline"
-            defaultValue=""
-            aria-invalid={Boolean(errorFor("timeline"))}
-            aria-describedby="timeline-msg"
-          >
-            <option value="" disabled>
-              When do you want it live?
-            </option>
-            {timelineOptions.map((option) => (
-              <option key={option} value={option}>
-                {option}
-              </option>
-            ))}
-          </Select>
-        </Field>
-      </div>
-
       <Field id="message" label="Tell us about the project" error={errorFor("message")}>
         <Textarea
           id="message"
           name="message"
           placeholder="What are you building and who is it for?"
-          defaultValue={productName ? `Hi! I'd like a demo of ${productName}.` : undefined}
+          defaultValue={
+            product &&
+            (product.kind === "site"
+              ? `Hi! I'd like a website like ${product.name}.`
+              : `Hi! I'd like a demo of ${product.name}.`)
+          }
           aria-invalid={Boolean(errorFor("message"))}
           aria-describedby="message-msg"
         />
@@ -265,7 +245,7 @@ function SuccessPanel({ mailto }: { mailto?: string }) {
               or write to <span className="text-ink">{siteConfig.email}</span>.
             </>
           ) : (
-            "Thanks for reaching out. One of the two engineers will reply within one business day with next steps."
+            "Thanks for reaching out. A senior engineer will reply within one business day with next steps."
           )}
         </p>
       </motion.div>

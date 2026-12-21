@@ -57,13 +57,11 @@ function Arrow({ external }: { external: boolean }) {
 
 type ButtonProps = CommonProps & ComponentPropsWithoutRef<"button">;
 
-/** `<button>` with the house style. Plays click/hover sounds via data attributes. */
+/** `<button>` with the house style. */
 export function Button({ variant, size, arrow, className, children, type = "button", ...props }: ButtonProps) {
   return (
     <button
       type={type}
-      data-sound="click"
-      data-sound-hover="tick"
       className={buttonStyles({ variant, size, className })}
       {...props}
     >
@@ -79,8 +77,6 @@ type ButtonLinkProps = CommonProps & Omit<ComponentPropsWithoutRef<"a">, "href">
 export function ButtonLink({ href, variant, size, arrow, className, children, ...props }: ButtonLinkProps) {
   const external = isExternalHref(href);
   const shared = {
-    "data-sound": "click",
-    "data-sound-hover": "tick",
     className: buttonStyles({ variant, size, className }),
     ...props,
   };

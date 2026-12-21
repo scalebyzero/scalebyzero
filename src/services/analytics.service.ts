@@ -9,8 +9,7 @@
 export type AnalyticsEvent =
   | "call_booked"
   | "form_submitted"
-  | "outbound_email_click"
-  | "sound_toggled";
+  | "outbound_email_click";
 
 type EventProps = Record<string, string | number | boolean | undefined>;
 

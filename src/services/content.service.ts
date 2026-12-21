@@ -1,5 +1,5 @@
 import { caseStudies } from "@/content/case-studies";
-import { closingCta, faqs, founders, hero, heroTerminal, processSteps, stats, techStack, zeroPromises } from "@/content/home";
+import { closingCta, faqs, founders, hero, heroTerminal, processSteps, stats, zeroPromises } from "@/content/home";
 import { mcpPage } from "@/content/mcp";
 import { products } from "@/content/products";
 import { auditOffer, includedInEveryBuild, services } from "@/content/services";
@@ -15,7 +15,7 @@ import type { Product, Service } from "@/types/content";
  */
 export const contentService = {
   getHome() {
-    return { hero, heroTerminal, founders, techStack, processSteps, stats, zeroPromises, faqs, closingCta };
+    return { hero, heroTerminal, founders, processSteps, stats, zeroPromises, faqs, closingCta };
   },
 
   getFaqs() {

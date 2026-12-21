@@ -62,8 +62,6 @@ export function ServiceDetail({
           {showPageLink && service.page && (
             <Link
               href={service.page}
-              data-sound="click"
-              data-sound-hover="tick"
               className="group mt-6 inline-flex items-center gap-2 text-[15px] font-medium text-accent"
             >
               More on {service.title}

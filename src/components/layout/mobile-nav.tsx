@@ -8,7 +8,6 @@ import { siteConfig } from "@/config/site";
 import { ButtonLink } from "@/components/ui/button";
 import { padIndex } from "@/utils/format";
 import { EASE_OUT_EXPO } from "@/utils/motion";
-import { ThemeToggle } from "./theme-toggle";
 
 interface MobileNavProps {
   open: boolean;
@@ -57,7 +56,6 @@ export function MobileNav({ open, top, pathname, onNavigate }: MobileNavProps) {
                 <Link
                   href={item.href}
                   onClick={onNavigate}
-                  data-sound="click"
                   aria-current={pathname === item.href ? "page" : undefined}
                   className="flex items-baseline gap-4 py-5 text-3xl font-semibold tracking-tight"
                 >
@@ -68,11 +66,10 @@ export function MobileNav({ open, top, pathname, onNavigate }: MobileNavProps) {
             ))}
           </ul>
 
-          <div className="mt-auto flex items-center gap-3 border-t border-line p-5">
+          <div className="mt-auto flex border-t border-line p-5">
             <ButtonLink href={siteConfig.bookingHref} size="lg" arrow className="flex-1" onClick={onNavigate}>
               Book a 30-min call
             </ButtonLink>
-            <ThemeToggle className="size-12 border border-line" />
           </div>
         </motion.nav>
       )}

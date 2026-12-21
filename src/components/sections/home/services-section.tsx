@@ -18,7 +18,7 @@ export function ServicesSection() {
       <SectionHeader
         id="services-title"
         eyebrow="What we build"
-        title="Web, mobile, MCP and AI. One stack, one team of two."
+        title="AI agents, MCP, web and mobile. One stack, senior engineers only."
         action={
           <ButtonLink href="/services" variant="secondary" arrow>
             All services
@@ -34,8 +34,6 @@ export function ServicesSection() {
                 <Link
                   href={`/services#${service.id}`}
                   data-spotlight
-                  data-sound="click"
-                  data-sound-hover="tick"
                   className="spotlight group flex h-full flex-col p-7"
                 >
                   <div className="flex items-start justify-between">

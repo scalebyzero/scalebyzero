@@ -26,8 +26,8 @@ Payload:
   "name": "Ada Lovelace",
   "email": "ada@company.com",
   "company": "Acme",
-  "interests": ["Web app", "AI solution"],
-  "budget": "$25k – $50k",
+  "services": ["AI agent", "Web app"],
+  "timeline": "In 1–3 months",
   "message": "…",
   "source": "website",
   "submittedAt": "2026-11-15T10:00:00.000Z"
@@ -59,7 +59,7 @@ Use Node 20.9+. Put a CDN in front for best performance.
 - [ ] `npm run check` passes (typecheck + lint)
 - [ ] `npm run build` passes and lists every route as `○` (static)
 - [ ] Brand, socials and announcement updated in `src/config/site.ts`
-- [ ] Placeholder products replaced in `src/content/products.ts`
+- [ ] Every entry in `src/content/products.ts` is real
 - [ ] Env vars set in the hosting provider
 - [ ] Contact form tested end to end on the deployed URL
 - [ ] `/sitemap.xml`, `/robots.txt` and `/opengraph-image` show the production domain
@@ -69,4 +69,4 @@ Security headers (`nosniff`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-
 
 ## Analytics
 
-`src/services/analytics.service.ts` forwards events to whichever of Plausible, GA4 (`gtag`) or PostHog is installed. Plausible loads when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set; add each event below as a goal there. Events: `call_booked` (from the embedded calendar; test with a real booking), `form_submitted`, `outbound_email_click`, `sound_toggled`.
+`src/services/analytics.service.ts` forwards events to whichever of Plausible, GA4 (`gtag`) or PostHog is installed. Plausible loads when `NEXT_PUBLIC_PLAUSIBLE_DOMAIN` is set; add each event below as a goal there. Events: `call_booked` (from the embedded calendar; test with a real booking), `form_submitted`, `outbound_email_click`.

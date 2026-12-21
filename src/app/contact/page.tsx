@@ -13,7 +13,7 @@ import { padIndex } from "@/utils/format";
 export const metadata = buildMetadata({
   title: "Book a scoping call",
   description:
-    "Book a 30-minute scoping call or send your budget and timeline. We reply within one business day, with a proposal in two.",
+    "Book a 30-minute scoping call or tell us about your project. We reply within one business day, with a proposal in two.",
   path: "/contact",
 });
 
@@ -32,10 +32,8 @@ function FormSkeleton() {
 }
 
 export default function ContactPage() {
-  // Which service a demo request for each product preselects.
-  const serviceForVisual = { agent: "ai", mobile: "mobile", dashboard: "web", match: "mobile" } as const;
   const products = Object.fromEntries(
-    contentService.getProducts().map((p) => [p.slug, { name: p.name, service: serviceForVisual[p.visual] }]),
+    contentService.getProducts().map((p) => [p.slug, { name: p.name, kind: p.kind, service: p.service }]),
   );
   const { bookingUrl } = siteConfig;
 

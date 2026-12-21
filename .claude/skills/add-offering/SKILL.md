@@ -9,7 +9,7 @@ Services and products are pure data. Cards, sections, footer links and contact o
 
 ## Service: `src/content/services.ts`
 
-1. Add or edit an object in `services` (order = display order). The type is `Service` in `src/types/content.ts`.
+1. Add or edit an object in `services` (order = display order; AI agents and MCP stay first). The type is `Service` in `src/types/content.ts`.
 2. `id` is the anchor (`/services#<id>`) and the contact preselect (`/contact?service=<id>`). Don't change it once live.
 3. `offer` (name, duration, summary) shows on `/services`. Don't publish prices; they are agreed per project.
 4. `icon` must be an `IconKey`. To add a lucide icon: add the key to `IconKey` and map it in `src/components/ui/icon.tsx`.
@@ -20,9 +20,10 @@ Services and products are pure data. Cards, sections, footer links and contact o
 
 1. Add or edit an entry (`Product` type).
 2. `status`: `live`, `beta`, or `soon` (CTA becomes "Join the waitlist"). Don't list `soon` products on the site without something to try.
-3. `visual`: `agent`, `mobile` or `dashboard` picks the illustrated mock, and which service a demo request preselects.
-4. `metric` is one real, measured number. Leave it unset rather than estimate.
-5. `tryUrl` adds the "Try it" links (UTM tags are added automatically).
+3. `kind`: `product` for our own ("Try", "Request a demo"), `site` for a website we built ("Visit").
+4. `shots`: real desktop (2560×1600) and mobile (780×1688) WebP screenshots in `public/work/`. `service` is the service id a request preselects.
+5. `metric` is one real, measured number. Leave it unset rather than estimate.
+6. `tryUrl` adds the "Try it" links (linked exactly as written, no tracking tags).
 
 ## Removing
 

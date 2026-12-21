@@ -7,11 +7,11 @@ import { ButtonLink } from "@/components/ui/button";
 import { Section, SectionHeader } from "@/components/ui/section";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Tag } from "@/components/ui/tag";
-import { ProductMock } from "@/components/visuals/product-mock";
+import { ProductShot } from "@/components/visuals/product-shot";
 import { buildMetadata } from "@/lib/seo";
 import { contentService } from "@/services/content.service";
 import { padIndex } from "@/utils/format";
-import { withQuery, withUtm } from "@/utils/url";
+import { withQuery } from "@/utils/url";
 
 export function generateStaticParams() {
   return contentService.getProducts().map((product) => ({ slug: product.slug }));
@@ -30,6 +30,7 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
   if (!product) notFound();
 
   const demoHref = withQuery("/contact", { product: product.slug });
+  const isSite = product.kind === "site";
 
   return (
     <>
@@ -48,16 +49,23 @@ export default async function ProductPage(props: PageProps<"/products/[slug]">) 
         actions={
           <>
             <ButtonLink href={demoHref} size="lg" arrow>
-              {product.status === "soon" ? "Join the waitlist" : "Request a demo"}
+              {isSite ? "Get a website like this" : product.status === "soon" ? "Join the waitlist" : "Request a demo"}
             </ButtonLink>
             {product.tryUrl && (
-              <ButtonLink href={withUtm(product.tryUrl, "product-page")} size="lg" variant="secondary" arrow>
-                Try {product.name}
+              <ButtonLink href={product.tryUrl} size="lg" variant="secondary" arrow>
+                {isSite ? "Visit the site" : `Try ${product.name}`}
               </ButtonLink>
             )}
           </>
         }
-        aside={<ProductMock visual={product.visual} className="flex min-h-80 items-center justify-center" />}
+        aside={
+          <ProductShot
+            product={product}
+            sizes="(min-width: 1024px) 430px, 80vw"
+            eager
+            className="group/card border border-line"
+          />
+        }
       />
 
       <Section aria-labelledby="features-title">

@@ -73,9 +73,6 @@ export interface Founder {
 
 export type ProductStatus = "live" | "beta" | "soon";
 
-/** Which illustrated mock to render for a product (see `components/visuals/product-mock`). */
-export type ProductVisual = "agent" | "mobile" | "dashboard" | "match";
-
 export interface ProductFeature {
   title: string;
   body: string;
@@ -83,6 +80,8 @@ export interface ProductFeature {
 
 export interface Product {
   slug: string;
+  /** `product`: ours, so visitors try it or ask for a demo. `site`: a website we built, so they visit it. */
+  kind: "product" | "site";
   name: string;
   category: string;
   /** Short mono tags, each shown as a `{tag}` chip. */
@@ -94,15 +93,12 @@ export interface Product {
   platforms: string[];
   /** One real, measured number. Leave unset rather than invent one. */
   metric?: { value: string; label: string };
-  visual: ProductVisual;
-  /** Public "try it" URL (demo, store listing, sandbox). UTM tags are added on render. */
+  /** Real screenshots under /public/work: desktop 2560×1600, mobile 780×1688. */
+  shots: { desktop: string; mobile: string };
+  /** `Service` id a request about this product preselects on the contact form. */
+  service: string;
+  /** Public "try it" URL (demo, store listing, sandbox). Linked exactly as written. */
   tryUrl?: string;
-}
-
-/** One column of the homepage stack band. */
-export interface StackGroup {
-  label: string;
-  items: string[];
 }
 
 export interface ProcessStep {

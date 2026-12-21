@@ -21,7 +21,7 @@ export const env = {
   /** Optional form endpoint (Formspree, Basin, or a webhook that relays to Slack/Telegram). */
   contactEndpoint: clean(process.env.NEXT_PUBLIC_CONTACT_ENDPOINT),
   /** Public inbox shown on the site and used as the mailto fallback. */
-  contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "hello@scalebyzero.com",
+  contactEmail: clean(process.env.NEXT_PUBLIC_CONTACT_EMAIL) ?? "scalebyzero@gmail.com",
   /** Optional scheduling link (Cal.com, Calendly...). Embedded on /contact; falls back to /contact. */
   bookingUrl: clean(process.env.NEXT_PUBLIC_BOOKING_URL),
   /** Set only once the profile exists. Unset hides the icon. */
