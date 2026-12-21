@@ -33,6 +33,8 @@ const nextConfig: NextConfig = {
       to("/services/backend-integrations", "/services"),
       to("/services/workflow-automation", "/services#ai"),
       to("/products/northstar", "/products"),
+      to("/products/relay", "/products"),
+      to("/products/fieldkit", "/products"),
     ];
   },
   async headers() {

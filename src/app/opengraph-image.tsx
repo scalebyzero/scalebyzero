@@ -34,7 +34,7 @@ export default function OpengraphImage() {
         </div>
 
         <div style={{ display: "flex", flexDirection: "column", fontSize: 72, fontWeight: 700, letterSpacing: "-0.04em", lineHeight: 1.02 }}>
-          <div style={{ display: "flex" }}>Web, mobile and AI.</div>
+          <div style={{ display: "flex" }}>AI, web and mobile.</div>
           <div style={{ display: "flex", color: "#0a2bff" }}>Built to ship.</div>
         </div>
 

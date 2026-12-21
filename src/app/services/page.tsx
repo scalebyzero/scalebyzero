@@ -8,9 +8,9 @@ import { buildMetadata, serializeJsonLd, servicesJsonLd } from "@/lib/seo";
 import { contentService } from "@/services/content.service";
 
 export const metadata = buildMetadata({
-  title: "Next.js SaaS, React Native apps, MCP servers and AI agents",
+  title: "AI agents, MCP servers, Next.js SaaS and React Native apps",
   description:
-    "Web apps, iOS and Android apps from one codebase, MCP servers and production AI agents for startups. Entry offers from 2 weeks.",
+    "Production AI agents, MCP servers, web apps, and iOS and Android apps from one codebase, for startups. Entry offers from 2 weeks.",
   path: "/services",
 });
 
@@ -22,7 +22,7 @@ export default function ServicesPage() {
     <>
       <PageHero
         eyebrow="Services"
-        title="Four things we build, on one stack."
+        title="AI agents, MCP, web and mobile. One stack."
         description={`Each has a defined entry offer to start from. Included in every build: ${included.join(", ")}.`}
         meta={
           <nav aria-label="Services on this page" className="flex flex-wrap gap-2">
@@ -30,7 +30,6 @@ export default function ServicesPage() {
               <a
                 key={service.id}
                 href={`#${service.id}`}
-                data-sound="click"
                 className="border border-line bg-surface px-3 py-1.5 font-mono text-[12px] text-ink-2 transition-colors hover:border-accent hover:text-accent"
               >
                 {service.title}

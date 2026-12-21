@@ -4,15 +4,15 @@
 
 1. **Static first.** No backend. Every route prerenders at build time; the site can be hosted on any CDN-backed Node host or Vercel.
 2. **Content is data.** Copy lives in `src/content/`, typed by `src/types/content.ts`, and is read through `src/services/content.service.ts`. Swapping to a CMS later only changes the service.
-3. **Server components by default.** Client components are small leaves for interaction (animations, toggles, form).
-4. **One way to do each thing.** One button, one section shell, one reveal, one sound engine.
+3. **Server components by default.** Client components are small leaves for interaction (animations, menu, form).
+4. **One way to do each thing.** One button, one section shell, one reveal.
 
 ## Folder layout
 
 ```
 src/
 ├── app/                      Routes (App Router). Pages compose sections.
-│   ├── layout.tsx            Fonts, theme init script, providers, header/footer, JSON-LD
+│   ├── layout.tsx            Fonts, providers, header/footer, JSON-LD
 │   ├── page.tsx              Home
 │   ├── services/ mcp/        Services and MCP landing page
 │   ├── products/[slug]/      Product detail (+ loading.tsx)
@@ -21,19 +21,18 @@ src/
 │   └── not-found.tsx error.tsx globals.css
 ├── components/
 │   ├── ui/                   Primitives (Button, Section, Container, Eyebrow, Tag, Field, Icon, Logo...)
-│   ├── layout/               SiteHeader, MobileNav, SiteFooter, ThemeToggle, SoundToggle...
+│   ├── layout/               SiteHeader, MobileNav, SiteFooter, AnnouncementBar
 │   ├── sections/             home/, services/, shared/ (PageHero, CtaBand)
 │   ├── animations/           Reveal, ScrambleText, CountUp, TypedTerminal, ParticleField...
-│   ├── visuals/              Illustrated product mocks
+│   ├── visuals/              ProductShot (framed project screenshots)
 │   ├── forms/                ContactForm
-│   └── providers/            AppProviders, SoundEffects, SpotlightEffects
+│   └── providers/            AppProviders, AnalyticsEffects, SpotlightEffects
 ├── content/                  services.ts, products.ts, home.ts, contact.ts
-├── services/                 content.service, contact.service, analytics.service, audio/
+├── services/                 content.service, contact.service, analytics.service
 ├── config/                   site.ts, env.ts, navigation.ts
-├── hooks/                    use-sound, use-theme
 ├── lib/                      seo.ts, schemas/contact.ts
 ├── types/                    content.ts
-└── utils/                    cn, url, format, theme, storage, http, motion
+└── utils/                    cn, url, format, http, motion
 ```
 
 ### Layering
@@ -41,7 +40,7 @@ src/
 ```
 app (routes) → components/sections → components/ui + animations
                        ↓
-               services (content, contact, analytics, audio)
+               services (content, contact, analytics)
                        ↓
                content / config / lib / utils
 ```
@@ -58,16 +57,15 @@ Lower layers never import from higher ones. `utils/` is pure and framework-free.
 
 ## Client-side state
 
-There is no global state library. Two tiny external stores use `useSyncExternalStore`:
+There is no global state library, and nothing is saved in the browser.
 
-- **Theme:** the `data-theme` attribute on `<html>` is the source of truth. An inline script sets it before paint (no flash); `useTheme` observes it.
-- **Sound:** `audioService` holds the on/off preference (persisted in localStorage) and notifies subscribers; `useSound` reads it.
+**Theme** is pure CSS: `globals.css` swaps the tokens under `@media (prefers-color-scheme: dark)`, so the site follows the visitor's system setting and changes live with it. `ParticleField` listens to the same media query to redraw its canvas.
 
 ## Global delegated effects
 
 Rather than wiring listeners into every component, `AppProviders` mounts two effect components that use event delegation on `document`:
 
-- `SoundEffects`: `[data-sound]` on click, `[data-sound-hover]` on mouse enter, plus audio unlock on the first gesture.
+- `AnalyticsEffects`: tracks `mailto:` clicks and bookings confirmed in the embedded calendar.
 - `SpotlightEffects`: writes `--mx`/`--my` on the hovered `[data-spotlight]` element.
 
 This keeps cards and buttons as server components.

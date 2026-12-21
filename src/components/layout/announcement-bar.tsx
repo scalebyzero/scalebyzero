@@ -13,7 +13,6 @@ export function AnnouncementBar() {
       <Container framed={false}>
         <Link
           href={announcement.href}
-          data-sound="click"
           className="group flex h-9 items-center justify-center gap-3 text-[13px]"
         >
           <span className="font-mono text-[11px] uppercase tracking-[0.16em] opacity-80">{announcement.label}</span>

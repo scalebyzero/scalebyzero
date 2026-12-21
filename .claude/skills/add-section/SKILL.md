@@ -47,7 +47,7 @@ Sections are server components in `src/components/sections/<page>/`, composed by
 - Wrap in `<Section>` (framed guide lines) and use `<SectionHeader>` for eyebrow/title/description/action.
 - Grids of cells: `gap-px border border-line bg-line` wrapper with `bg-surface` cells.
 - Semantic tokens only (`text-muted`, `border-line`, `text-accent`...). Square corners.
-- Interactive cards: `data-spotlight` + `spotlight`, `data-sound="click"`, `data-sound-hover="tick"`.
+- Interactive cards: `data-spotlight` + `spotlight`.
 - Entrances via `<Reveal>` with small staggered delays. Never animate layout properties.
 - Headings in order (one `h1` per page, sections use `h2`, cards `h3`). Give the section `aria-labelledby`.
 - If it should be linkable from the nav, give it an `id` and add it to `src/config/navigation.ts`.

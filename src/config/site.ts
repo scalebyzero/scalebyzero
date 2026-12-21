@@ -7,9 +7,9 @@ import { env } from "@/config/env";
 export const siteConfig = {
   name: "scalebyzero",
   legalName: "scalebyzero",
-  tagline: "Web, mobile, MCP and AI for startups",
+  tagline: "AI, MCP, web and mobile for startups",
   description:
-    "Two senior engineers building web apps, iOS and Android apps, MCP servers and AI agents for startups. Flexible engagements, first build in 14 days.",
+    "Senior engineers building AI agents, MCP servers, web apps, and iOS and Android apps for startups. Flexible engagements, first build in 14 days.",
   url: env.siteUrl,
   locale: "en_US",
   email: env.contactEmail,
@@ -30,16 +30,6 @@ export const siteConfig = {
     text: "Q1 2027 build slots are open",
     href: "/contact",
   } as { label: string; text: string; href: string } | null,
-  theme: {
-    /** Theme used on first visit, before the visitor picks one. */
-    default: "light" as "light" | "dark" | "system",
-  },
-  sound: {
-    /** Whether UI sounds are on for first-time visitors. Browsers still require a click first. */
-    defaultEnabled: true,
-    /** Master volume, 0–1. */
-    volume: 0.4,
-  },
   /** Used for the copyright line during server rendering. */
   copyrightYear: 2026,
 } as const;

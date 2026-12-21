@@ -4,7 +4,7 @@ Inspired by technical, engineered product sites: an off-white canvas framed by t
 
 ## Tokens
 
-Defined as CSS variables in `src/app/globals.css` and exposed to Tailwind via `@theme inline`. Components use **semantic names only**.
+Defined as CSS variables in `src/app/globals.css` and exposed to Tailwind via `@theme inline`. Components use **semantic names only**. Light or dark follows the visitor's system setting; there is no toggle.
 
 | Token | Tailwind | Light | Dark | Use |
 | --- | --- | --- | --- | --- |

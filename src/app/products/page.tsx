@@ -7,14 +7,17 @@ import { PageHero } from "@/components/sections/shared/page-hero";
 import { Section } from "@/components/ui/section";
 import { StatusBadge } from "@/components/ui/status-badge";
 import { Tag } from "@/components/ui/tag";
-import { ProductMock } from "@/components/visuals/product-mock";
+import { ProductShot } from "@/components/visuals/product-shot";
 import { buildMetadata } from "@/lib/seo";
 import { contentService } from "@/services/content.service";
 import { cn } from "@/utils/cn";
 
 export const metadata = buildMetadata({
   title: "Products",
-  description: "Relay, an AI support agent, HOF, a pickup football app, and Fieldkit, an offline-first field-team app. Software we build and run ourselves.",
+  description: `AI, products and websites we've built: an MCP server for climate risk data, ${contentService
+    .getProducts()
+    .map((product) => product.name)
+    .join(", ")}.`,
   path: "/products",
 });
 
@@ -24,21 +27,24 @@ export default function ProductsPage() {
   return (
     <>
       <PageHero
-        eyebrow="Our products"
-        title="Software we build, run and use ourselves."
-        description="Every product here started as a problem we kept seeing in client work. Use them as-is, or let us build your version."
+        eyebrow="Our work"
+        title="AI, products and websites we've built."
+        description="An MCP server that lets AI assistants answer climate questions, plus live products and websites you can open and judge for yourself."
       />
+
+      <CaseStudiesSection />
 
       <Section aria-label="Product showcase" containerClassName="py-16 md:py-20">
         <ul className="flex flex-col gap-6">
           {products.map((product, i) => (
             <li key={product.slug}>
               <Reveal>
-                <article className="grid border border-line bg-surface lg:grid-cols-2">
-                  <ProductMock
-                    visual={product.visual}
+                <article className="group/card grid border border-line bg-surface lg:grid-cols-2">
+                  <ProductShot
+                    product={product}
+                    sizes="(min-width: 1024px) 480px, 80vw"
                     className={cn(
-                      "flex min-h-72 items-center justify-center border-0 border-b border-line lg:border-b-0",
+                      "border-b border-line lg:border-b-0",
                       i % 2 === 1 ? "lg:order-2 lg:border-l" : "lg:border-r",
                     )}
                   />
@@ -61,8 +67,6 @@ export default function ProductsPage() {
                     </ul>
                     <Link
                       href={`/products/${product.slug}`}
-                      data-sound="click"
-                      data-sound-hover="tick"
                       className="group mt-auto flex items-center gap-2 pt-10 text-[15px] font-medium"
                     >
                       View {product.name}
@@ -79,9 +83,7 @@ export default function ProductsPage() {
         </ul>
       </Section>
 
-      <CaseStudiesSection />
-
-      <CtaBand title="Want a product like these, built for you?" />
+      <CtaBand title="Want something like these, built for you?" />
     </>
   );
 }

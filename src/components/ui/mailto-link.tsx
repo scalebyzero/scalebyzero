@@ -10,7 +10,6 @@ export function MailtoLink({ className, children }: { className?: string; childr
   return (
     <a
       href={`mailto:${siteConfig.email}`}
-      data-sound="click"
       className={cn(className)}
       onClick={() => analytics.track("outbound_email_click")}
     >

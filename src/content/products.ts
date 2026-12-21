@@ -1,36 +1,17 @@
 import type { Product } from "@/types/content";
 
 /**
- * In-house products, shown as proof we ship.
+ * Products and websites we've built, shown side by side as proof we ship.
+ * Real work only, never placeholders.
  *
- * TODO before launch, per product:
- * - `metric`: one real, measured number (e.g. conversations resolved, jobs synced).
+ * - `metric`: one real, measured number (e.g. games played, cities live).
  *   Unset renders nothing. Never put an estimate here.
  * - `tryUrl`: a public demo, sandbox or store listing. Unset hides the "Try it" link.
- *
- * Northstar is not listed until it has a public beta or is replaced by a web case study.
  */
 export const products: Product[] = [
   {
-    slug: "relay",
-    name: "Relay",
-    category: "AI Agent",
-    tags: ["ai agent"],
-    status: "live",
-    tagline: "An AI support agent that answers customers on WhatsApp, web chat and email.",
-    description:
-      "Relay answers from your docs, policies and past conversations, resolves routine questions, and hands anything tricky to a human with the full conversation attached.",
-    features: [
-      { title: "Grounded answers", body: "Replies come from your own knowledge base, with sources." },
-      { title: "Human handoff", body: "Escalates to your team with the full conversation attached." },
-      { title: "Every channel", body: "WhatsApp, web chat, email and Slack from one inbox." },
-      { title: "Clear reporting", body: "See what was resolved, escalated and asked most." },
-    ],
-    platforms: ["Web", "WhatsApp", "Slack"],
-    visual: "agent",
-  },
-  {
     slug: "hof",
+    kind: "product",
     name: "Humans of Football",
     category: "Sports App",
     tags: ["sports", "web"],
@@ -45,26 +26,51 @@ export const products: Product[] = [
       { title: "City leaderboards", body: "Filter rankings by city, position and gender." },
     ],
     platforms: ["Web", "iOS", "Android"],
-    metric: { value: "11", label: "Cities with pickup games" },
-    visual: "match",
+    metric: { value: "9", label: "Cities with pickup games" },
+    shots: { desktop: "/work/hof-desktop.webp", mobile: "/work/hof-mobile.webp" },
+    service: "mobile",
     tryUrl: "https://humansoffootball.in/",
   },
   {
-    slug: "fieldkit",
-    name: "Fieldkit",
-    category: "Mobile App",
-    tags: ["mobile"],
-    status: "beta",
-    tagline: "Scheduling, check-ins and job reports for teams that work on the move.",
+    slug: "meghvarna",
+    kind: "site",
+    name: "Meghvarna Art Gallery",
+    category: "Gallery Website",
+    tags: ["art", "website"],
+    status: "live",
+    tagline: "The website of a Noida art gallery showing Indian modern and contemporary art.",
     description:
-      "Fieldkit gives field teams one app for their day: jobs, routes, photo reports and sign-offs. It works offline and syncs when signal returns. iOS and Android from one React Native codebase.",
+      "Meghvarna Art Gallery presents, preserves and appraises Indian modern and contemporary art. Its website brings the exhibitions, the collection, press coverage and visitor details together in one place.",
     features: [
-      { title: "Offline-first", body: "Works without signal and syncs automatically when it returns." },
-      { title: "Photo reports", body: "Capture, annotate and sign off jobs on site." },
-      { title: "Live schedule", body: "Dispatch and reschedule from the web dashboard." },
-      { title: "Attendance", body: "Geo-verified check-ins without the paperwork." },
+      { title: "Exhibitions and events", body: "Past exhibitions and what's on, with the newest events first." },
+      { title: "Art collection", body: "Work from masters such as M.F. Husain and Manjit Bawa to emerging artists." },
+      { title: "Photo and press archive", body: "Event photographs, a short film, and newspaper and TV coverage." },
+      { title: "Visits and enquiries", body: "Opening hours, directions, proposal requests and a newsletter sign-up." },
     ],
-    platforms: ["iOS", "Android", "Web"],
-    visual: "mobile",
+    platforms: ["Web"],
+    shots: { desktop: "/work/meghvarna-desktop.webp", mobile: "/work/meghvarna-mobile.webp" },
+    service: "web",
+    tryUrl: "https://www.meghvarna.in/",
+  },
+  {
+    slug: "sizzling-lights",
+    kind: "site",
+    name: "Sizzling Lights",
+    category: "Online Store",
+    tags: ["ecommerce", "website"],
+    status: "live",
+    tagline: "An online store for wall lights, pendant lights and table lamps, delivering across India.",
+    description:
+      "Sizzling Lights sells decorative lighting online. Shoppers browse by category, see prices and full specs, and order with cash on delivery.",
+    features: [
+      { title: "Shop by category", body: "Wall lights, pendant lights and table lamps, plus new arrivals and search." },
+      { title: "Detailed product pages", body: "Photos, price, full specs and a delivery estimate in one place." },
+      { title: "Bag and checkout", body: "Add to bag or buy now, with cash on delivery." },
+      { title: "Orders and support", body: "An orders page for customers, plus help by phone, WhatsApp and email." },
+    ],
+    platforms: ["Web"],
+    shots: { desktop: "/work/sizzling-lights-desktop.webp", mobile: "/work/sizzling-lights-mobile.webp" },
+    service: "web",
+    tryUrl: "https://sizzlinglights.in/",
   },
 ];

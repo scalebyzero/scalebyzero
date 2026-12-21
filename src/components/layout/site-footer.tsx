@@ -24,7 +24,6 @@ function FooterColumn({ title, items }: { title: string; items: NavItem[] }) {
           <li key={item.href}>
             <Link
               href={item.href}
-              data-sound-hover="tick"
               className="text-[14px] text-ink-2 transition-colors hover:text-accent"
             >
               {item.label}
@@ -53,7 +52,6 @@ export function SiteFooter() {
           </p>
           <a
             href={`mailto:${siteConfig.email}`}
-            data-sound="click"
             className="mt-4 inline-block font-mono text-[13px] text-ink underline decoration-line-strong underline-offset-4 transition-colors hover:text-accent hover:decoration-accent"
           >
             {siteConfig.email}
@@ -78,8 +76,6 @@ export function SiteFooter() {
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={label}
-                  data-sound="click"
-                  data-sound-hover="tick"
                   className="grid size-9 place-items-center border border-transparent text-muted transition-colors hover:border-line hover:text-ink"
                 >
                   <Icon className="size-4" />

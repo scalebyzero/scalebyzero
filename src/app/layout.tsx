@@ -9,7 +9,6 @@ import { AppProviders } from "@/components/providers/app-providers";
 import { env } from "@/config/env";
 import { siteConfig } from "@/config/site";
 import { buildMetadata, organizationJsonLd, serializeJsonLd } from "@/lib/seo";
-import { getThemeInitScript } from "@/utils/theme";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -44,15 +43,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      data-theme="light"
-      suppressHydrationWarning
-      className={`${geistSans.variable} ${jetbrainsMono.variable}`}
-    >
-      <head>
-        <script dangerouslySetInnerHTML={{ __html: getThemeInitScript(siteConfig.theme.default) }} />
-      </head>
+    <html lang="en" className={`${geistSans.variable} ${jetbrainsMono.variable}`}>
       <body className="min-h-dvh antialiased">
         <a
           href="#main"

@@ -171,11 +171,12 @@ export function ParticleField({ className, spacing = 26, radius = 170 }: Particl
     });
     intersection.observe(canvas);
 
-    const themeObserver = new MutationObserver(() => {
+    const darkMode = window.matchMedia("(prefers-color-scheme: dark)");
+    const onThemeChange = () => {
       colors = readColors();
       draw(performance.now());
-    });
-    themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+    };
+    darkMode.addEventListener("change", onThemeChange);
 
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     document.documentElement.addEventListener("pointerleave", onPointerLeave);
@@ -186,7 +187,7 @@ export function ParticleField({ className, spacing = 26, radius = 170 }: Particl
       stop();
       resizeObserver.disconnect();
       intersection.disconnect();
-      themeObserver.disconnect();
+      darkMode.removeEventListener("change", onThemeChange);
       window.removeEventListener("pointermove", onPointerMove);
       document.documentElement.removeEventListener("pointerleave", onPointerLeave);
       document.removeEventListener("visibilitychange", onVisibility);
