@@ -26,7 +26,6 @@ export const products: Product[] = [
       { title: "City leaderboards", body: "Filter rankings by city, position and gender." },
     ],
     platforms: ["Web", "iOS", "Android"],
-    metric: { value: "9", label: "Cities with pickup games" },
     shots: { desktop: "/work/hof-desktop.webp", mobile: "/work/hof-mobile.webp" },
     service: "mobile",
     tryUrl: "https://humansoffootball.in/",
