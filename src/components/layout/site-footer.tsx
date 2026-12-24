@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { companyNav } from "@/config/navigation";
+import { companyNav, legalNav } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { Container } from "@/components/ui/container";
 import { Logo } from "@/components/ui/logo";
@@ -64,9 +64,20 @@ export function SiteFooter() {
 
       <div className="border-t border-line">
         <Container className="flex flex-col items-start justify-between gap-4 py-6 sm:flex-row sm:items-center">
-          <p className="font-mono text-[12px] text-muted">
-            © <CurrentYear /> {siteConfig.legalName}, {siteConfig.location}. All rights reserved.
-          </p>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-2">
+            <p className="font-mono text-[12px] text-muted">
+              © <CurrentYear /> {siteConfig.legalName}, {siteConfig.location}. All rights reserved.
+            </p>
+            <ul className="flex items-center gap-5">
+              {legalNav.map((item) => (
+                <li key={item.href}>
+                  <Link href={item.href} className="font-mono text-[12px] text-muted transition-colors hover:text-accent">
+                    {item.label}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
           {SOCIALS.length > 0 && (
           <ul className="flex items-center gap-1">
             {SOCIALS.map(({ label, href, Icon }) => (

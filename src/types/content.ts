@@ -131,3 +131,22 @@ export interface Faq {
   question: string;
   answer: string;
 }
+
+/**
+ * A legal page (privacy policy, terms). Each body entry is a paragraph,
+ * or an array of strings rendered as a bulleted list.
+ */
+export interface LegalSection {
+  id: string;
+  heading: string;
+  body: (string | string[])[];
+}
+
+export interface LegalDocument {
+  eyebrow: string;
+  title: string;
+  description: string;
+  /** Shown as "Last updated". Plain text so it renders the same on server and client. */
+  updated: string;
+  sections: LegalSection[];
+}

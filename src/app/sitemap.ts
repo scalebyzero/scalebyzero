@@ -15,5 +15,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
-  return [...staticRoutes, ...productRoutes];
+  const legalRoutes = ["/privacy", "/terms"].map((path) => ({
+    url: absoluteUrl(path),
+    changeFrequency: "yearly" as const,
+    priority: 0.3,
+  }));
+
+  return [...staticRoutes, ...productRoutes, ...legalRoutes];
 }
