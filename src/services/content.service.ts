@@ -1,9 +1,10 @@
 import { caseStudies } from "@/content/case-studies";
 import { closingCta, faqs, founders, hero, heroTerminal, processSteps, stats, zeroPromises } from "@/content/home";
+import { privacyPolicy, termsOfService } from "@/content/legal";
 import { mcpPage } from "@/content/mcp";
 import { products } from "@/content/products";
 import { auditOffer, includedInEveryBuild, services } from "@/content/services";
-import type { Product, Service } from "@/types/content";
+import type { LegalDocument, Product, Service } from "@/types/content";
 
 /**
  * Content access layer.
@@ -52,5 +53,13 @@ export const contentService = {
 
   getProductBySlug(slug: string): Product | null {
     return products.find((product) => product.slug === slug) ?? null;
+  },
+
+  getPrivacyPolicy(): LegalDocument {
+    return privacyPolicy;
+  },
+
+  getTerms(): LegalDocument {
+    return termsOfService;
   },
 };

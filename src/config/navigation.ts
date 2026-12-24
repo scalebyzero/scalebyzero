@@ -15,3 +15,9 @@ export const companyNav: NavItem[] = [
   { label: "FAQ", href: "/#faq" },
   { label: "Contact", href: "/contact" },
 ];
+
+/** Legal pages, linked in the footer's bottom bar. */
+export const legalNav: NavItem[] = [
+  { label: "Privacy", href: "/privacy" },
+  { label: "Terms", href: "/terms" },
+];
